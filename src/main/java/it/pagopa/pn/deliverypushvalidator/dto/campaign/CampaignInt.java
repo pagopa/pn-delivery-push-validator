@@ -15,7 +15,7 @@ import java.util.List;
 @Builder(toBuilder = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class Campaign {
+public class CampaignInt {
 
     @NotEmpty
     private String campaignId;

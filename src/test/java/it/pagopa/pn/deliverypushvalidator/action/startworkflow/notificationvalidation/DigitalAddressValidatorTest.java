@@ -3,7 +3,7 @@ package it.pagopa.pn.deliverypushvalidator.action.startworkflow.notificationvali
 import it.pagopa.pn.commons.exceptions.PnInternalException;
 import it.pagopa.pn.deliverypushvalidator.action.searchaddress.SearchDigitalDomicileUtils;
 import it.pagopa.pn.deliverypushvalidator.dto.address.LegalDigitalAddressInt;
-import it.pagopa.pn.deliverypushvalidator.dto.campaign.Campaign;
+import it.pagopa.pn.deliverypushvalidator.dto.campaign.CampaignInt;
 import it.pagopa.pn.deliverypushvalidator.dto.campaign.Channel;
 import it.pagopa.pn.deliverypushvalidator.dto.campaign.WorkflowEntity;
 import it.pagopa.pn.deliverypushvalidator.dto.ext.datavault.RecipientTypeInt;
@@ -36,27 +36,27 @@ class DigitalAddressValidatorTest {
 
     @Test
     void validateDigitalAddress_noPecWorkflow_shouldNotThrow() {
-        Campaign campaign = Campaign.builder()
+        CampaignInt internalCampaign = CampaignInt.builder()
                 .workflow(List.of(WorkflowEntity.builder().channel(Channel.IO).build()))
                 .build();
         NotificationInt notification = NotificationInt.builder().build();
 
-        assertDoesNotThrow(() -> validator.validateDigitalAddress(notification, campaign));
+        assertDoesNotThrow(() -> validator.validateDigitalAddress(notification, internalCampaign));
     }
 
     @Test
     void validateDigitalAddress_nullRecipients_shouldThrow() {
-        Campaign campaign = Campaign.builder()
+        CampaignInt internalCampaign = CampaignInt.builder()
                 .workflow(List.of(WorkflowEntity.builder().channel(Channel.PEC).build()))
                 .build();
         NotificationInt notification = NotificationInt.builder().recipients(null).build();
 
-        assertThrows(PnInternalException.class, () -> validator.validateDigitalAddress(notification, campaign));
+        assertThrows(PnInternalException.class, () -> validator.validateDigitalAddress(notification, internalCampaign));
     }
 
     @Test
     void validateDigitalAddress_pgWithValidDigitalAddress_shouldNotThrow() {
-        Campaign campaign = Campaign.builder()
+        CampaignInt internalCampaign = CampaignInt.builder()
                 .workflow(List.of(WorkflowEntity.builder().channel(Channel.PEC).build()))
                 .build();
         NotificationRecipientInt recipient = NotificationRecipientInt.builder()
@@ -65,12 +65,12 @@ class DigitalAddressValidatorTest {
                 .build();
         NotificationInt notification = NotificationInt.builder().recipients(List.of(recipient)).build();
 
-        assertDoesNotThrow(() -> validator.validateDigitalAddress(notification, campaign));
+        assertDoesNotThrow(() -> validator.validateDigitalAddress(notification, internalCampaign));
     }
 
     @Test
     void validateDigitalAddress_pgWithNullDigitalAddress_shouldThrow() {
-        Campaign campaign = Campaign.builder()
+        CampaignInt internalCampaign = CampaignInt.builder()
                 .workflow(List.of(WorkflowEntity.builder().channel(Channel.PEC).build()))
                 .build();
         NotificationRecipientInt recipient = NotificationRecipientInt.builder()
@@ -79,12 +79,12 @@ class DigitalAddressValidatorTest {
                 .build();
         NotificationInt notification = NotificationInt.builder().recipients(List.of(recipient)).build();
 
-        assertThrows(PnValidationDigitalAddressMissingException.class, () -> validator.validateDigitalAddress(notification, campaign));
+        assertThrows(PnValidationDigitalAddressMissingException.class, () -> validator.validateDigitalAddress(notification, internalCampaign));
     }
 
     @Test
     void validateDigitalAddress_pgWithBlankDigitalAddress_shouldThrow() {
-        Campaign campaign = Campaign.builder()
+        CampaignInt internalCampaign = CampaignInt.builder()
                 .workflow(List.of(WorkflowEntity.builder().channel(Channel.PEC).build()))
                 .build();
         NotificationRecipientInt recipient = NotificationRecipientInt.builder()
@@ -93,12 +93,12 @@ class DigitalAddressValidatorTest {
                 .build();
         NotificationInt notification = NotificationInt.builder().recipients(List.of(recipient)).build();
 
-        assertThrows(PnValidationDigitalAddressMissingException.class, () -> validator.validateDigitalAddress(notification, campaign));
+        assertThrows(PnValidationDigitalAddressMissingException.class, () -> validator.validateDigitalAddress(notification, internalCampaign));
     }
 
     @Test
     void validateDigitalAddress_notPgRecipient_shouldNotThrow() {
-        Campaign campaign = Campaign.builder()
+        CampaignInt internalCampaign = CampaignInt.builder()
                 .workflow(List.of(WorkflowEntity.builder().channel(Channel.PEC).build()))
                 .build();
         NotificationRecipientInt recipient = NotificationRecipientInt.builder()
@@ -107,12 +107,12 @@ class DigitalAddressValidatorTest {
                 .build();
         NotificationInt notification = NotificationInt.builder().recipients(List.of(recipient)).build();
 
-        assertDoesNotThrow(() -> validator.validateDigitalAddress(notification, campaign));
+        assertDoesNotThrow(() -> validator.validateDigitalAddress(notification, internalCampaign));
     }
 
     @Test
     void validateDigitalAddress_multipleRecipients_someWithoutDigitalAddress_shouldThrow() {
-        Campaign campaign = Campaign.builder()
+        CampaignInt internalCampaign = CampaignInt.builder()
                 .workflow(List.of(WorkflowEntity.builder().channel(Channel.PEC).build()))
                 .build();
         NotificationRecipientInt recipient1 = NotificationRecipientInt.builder()
@@ -129,12 +129,12 @@ class DigitalAddressValidatorTest {
                 .build();
         NotificationInt notification = NotificationInt.builder().recipients(List.of(recipient1, recipient2, recipient3)).build();
 
-        assertThrows(PnValidationDigitalAddressMissingException.class, () -> validator.validateDigitalAddress(notification, campaign));
+        assertThrows(PnValidationDigitalAddressMissingException.class, () -> validator.validateDigitalAddress(notification, internalCampaign));
     }
 
     @Test
     void validateDigitalAddress_pgWithNullDigitalDomicile_shouldThrow() {
-        Campaign campaign = Campaign.builder()
+        CampaignInt internalCampaign = CampaignInt.builder()
                 .workflow(List.of(WorkflowEntity.builder().channel(Channel.PEC).build()))
                 .build();
         NotificationRecipientInt recipient = NotificationRecipientInt.builder()
@@ -143,22 +143,22 @@ class DigitalAddressValidatorTest {
                 .build();
         NotificationInt notification = NotificationInt.builder().recipients(List.of(recipient)).build();
 
-        assertThrows(PnValidationDigitalAddressMissingException.class, () -> validator.validateDigitalAddress(notification, campaign));
+        assertThrows(PnValidationDigitalAddressMissingException.class, () -> validator.validateDigitalAddress(notification, internalCampaign));
     }
 
     @Test
     void validateDigitalAddress_emptyRecipients_shouldThrow() {
-        Campaign campaign = Campaign.builder()
+        CampaignInt internalCampaign = CampaignInt.builder()
                 .workflow(List.of(WorkflowEntity.builder().channel(Channel.PEC).build()))
                 .build();
         NotificationInt notification = NotificationInt.builder().recipients(List.of()).build();
 
-        assertThrows(PnInternalException.class, () -> validator.validateDigitalAddress(notification, campaign));
+        assertThrows(PnInternalException.class, () -> validator.validateDigitalAddress(notification, internalCampaign));
     }
 
     @Test
     void validateDigitalAddress_pecWorkflowButFullSearchEnabled_shouldNotThrow() {
-        Campaign campaign = Campaign.builder()
+        CampaignInt internalCampaign = CampaignInt.builder()
                 .workflow(List.of(WorkflowEntity.builder().channel(Channel.PEC).build()))
                 .build();
         NotificationRecipientInt recipient = NotificationRecipientInt.builder()
@@ -168,6 +168,6 @@ class DigitalAddressValidatorTest {
         NotificationInt notification = NotificationInt.builder().recipients(List.of(recipient)).build();
         when(searchDigitalDomicileUtils.isPecFullSearchEnabled(notification.getSentAt())).thenReturn(true);
 
-        assertDoesNotThrow(() -> validator.validateDigitalAddress(notification, campaign));
+        assertDoesNotThrow(() -> validator.validateDigitalAddress(notification, internalCampaign));
     }
 }

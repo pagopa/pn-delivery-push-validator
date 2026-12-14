@@ -1,53 +1,51 @@
 package it.pagopa.pn.deliverypushvalidator.service.mapper;
 
-import it.pagopa.pn.commons.db.campaign.entity.CampaignChannel;
-import it.pagopa.pn.commons.db.campaign.entity.CampaignEntity;
-import it.pagopa.pn.commons.db.campaign.entity.CampaignStatus;
-import it.pagopa.pn.commons.db.campaign.entity.DesiredFeedback;
-import it.pagopa.pn.commons.db.campaign.entity.WorkflowEntity;
-import it.pagopa.pn.deliverypushvalidator.dto.campaign.Campaign;
 import it.pagopa.pn.deliverypushvalidator.dto.campaign.Channel;
+import it.pagopa.pn.deliverypushvalidator.dto.campaign.CampaignInt;
+import it.pagopa.pn.deliverypushvalidator.generated.openapi.msclient.campaign.model.Campaign;
+import it.pagopa.pn.deliverypushvalidator.generated.openapi.msclient.campaign.model.CampaignStatus;
+import it.pagopa.pn.deliverypushvalidator.generated.openapi.msclient.campaign.model.ChannelType;
+import it.pagopa.pn.deliverypushvalidator.generated.openapi.msclient.campaign.model.DesiredFeedbackType;
+import it.pagopa.pn.deliverypushvalidator.generated.openapi.msclient.campaign.model.RecipientType;
+import it.pagopa.pn.deliverypushvalidator.generated.openapi.msclient.campaign.model.Workflow;
 import org.junit.jupiter.api.Test;
 
 import java.time.Duration;
 import java.time.Instant;
-import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-class CampaignMapperTest {
+class InternalCampaignMapperTest {
 
     @Test
-    void shouldMapCampaignEntityToInternalCampaign() {
-        CampaignEntity campaignEntity = CampaignEntity.builder()
+    void shouldMapCampaignToInternalCampaign() {
+        UUID senderId = UUID.randomUUID();
+        Campaign campaign = new Campaign()
                 .campaignId("camp-1")
-                .senderId("550e8400-e29b-41d4-a716-446655440001")
+                .senderId(senderId)
                 .title("Title")
-                .descriptionScope("Description")
                 .startDate(Instant.parse("2026-01-01T00:00:00Z"))
                 .endDate(Instant.parse("2026-12-31T23:59:59Z"))
                 .status(CampaignStatus.IN_PROGRESS)
-                .senderContact("contact@example.it")
                 .serviceId("service-1")
-                .serviceName("Service")
                 .taxonomyCode("taxonomy")
-                .sensitiveContent(Boolean.TRUE)
-                .stopOnViewed(Boolean.FALSE)
-                .workflow(List.of(WorkflowEntity.builder()
-                        .channel(CampaignChannel.IO)
-                        .recipientType(Set.of(it.pagopa.pn.commons.utils.qr.models.RecipientTypeInt.PF))
-                        .timeout(Duration.ofHours(1))
-                        .desiredFeedback(Set.of(DesiredFeedback.READ))
-                        .includeAttachment(Boolean.TRUE)
-                        .build()))
-                .build();
+                .addWorkflowItem(new Workflow()
+                        .channel(ChannelType.IO)
+                        .recipientType(Set.of(RecipientType.PF))
+                        .timeout("PT1H")
+                        .desiredFeedback(Set.of(DesiredFeedbackType.READ))
+                        .includeAttachment(Boolean.TRUE));
 
-        Campaign internalCampaign = CampaignMapper.toInternalCampaign(campaignEntity);
+        CampaignInt internalCampaign = CampaignMapper.toInternalCampaign(campaign);
+
         assertNotNull(internalCampaign);
         assertEquals("camp-1", internalCampaign.getCampaignId());
-        assertEquals("550e8400-e29b-41d4-a716-446655440001", internalCampaign.getSenderId());
+        assertEquals(senderId.toString(), internalCampaign.getSenderId());
         assertEquals("Title", internalCampaign.getTitle());
         assertEquals(Instant.parse("2026-01-01T00:00:00Z"), internalCampaign.getStartDate());
         assertEquals(Instant.parse("2026-12-31T23:59:59Z"), internalCampaign.getEndDate());
@@ -61,5 +59,21 @@ class CampaignMapperTest {
         assertEquals(Set.of(it.pagopa.pn.deliverypushvalidator.dto.campaign.DesiredFeedback.READ), internalCampaign.getWorkflow().getFirst().getDesiredFeedback());
         assertEquals(Boolean.TRUE, internalCampaign.getWorkflow().getFirst().getIncludeAttachment());
         assertEquals(Channel.IO, internalCampaign.getWorkflow().getFirst().getChannel());
+    }
+
+    @Test
+    void shouldReturnNullWhenCampaignIsNull() {
+        assertNull(CampaignMapper.toInternalCampaign(null));
+    }
+
+    @Test
+    void shouldMapNullWorkflowAndStatus() {
+        Campaign campaign = new Campaign().campaignId("camp-2").senderId(UUID.randomUUID());
+        campaign.setWorkflow(null);
+
+        CampaignInt internalCampaign = CampaignMapper.toInternalCampaign(campaign);
+
+        assertNull(internalCampaign.getStatus());
+        assertTrue(internalCampaign.getWorkflow().isEmpty());
     }
 }

@@ -1,8 +1,8 @@
 package it.pagopa.pn.deliverypushvalidator.service;
 
-import it.pagopa.pn.deliverypushvalidator.dto.campaign.Campaign;
+import it.pagopa.pn.deliverypushvalidator.dto.campaign.CampaignInt;
 
 public interface CampaignService {
 
-    Campaign getCampaignByCampaignIdAndSenderId(String campaignId, String senderId );
+    CampaignInt getCampaignByCampaignIdAndSenderId(String campaignId, String senderId );
 }

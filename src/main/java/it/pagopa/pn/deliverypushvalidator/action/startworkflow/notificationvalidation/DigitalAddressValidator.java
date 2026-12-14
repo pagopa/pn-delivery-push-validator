@@ -2,7 +2,7 @@ package it.pagopa.pn.deliverypushvalidator.action.startworkflow.notificationvali
 
 import it.pagopa.pn.commons.exceptions.PnInternalException;
 import it.pagopa.pn.deliverypushvalidator.action.searchaddress.SearchDigitalDomicileUtils;
-import it.pagopa.pn.deliverypushvalidator.dto.campaign.Campaign;
+import it.pagopa.pn.deliverypushvalidator.dto.campaign.CampaignInt;
 import it.pagopa.pn.deliverypushvalidator.dto.campaign.Channel;
 import it.pagopa.pn.deliverypushvalidator.dto.campaign.WorkflowEntity;
 import it.pagopa.pn.deliverypushvalidator.dto.ext.datavault.RecipientTypeInt;
@@ -22,8 +22,8 @@ public class DigitalAddressValidator {
 
     private final SearchDigitalDomicileUtils searchDigitalDomicileUtils;
 
-    public void validateDigitalAddress(NotificationInt notificationInt, Campaign campaign) {
-        boolean hasPecWorkflow = campaign.getWorkflow().stream()
+    public void validateDigitalAddress(NotificationInt notificationInt, CampaignInt internalCampaign) {
+        boolean hasPecWorkflow = internalCampaign.getWorkflow().stream()
                 .map(WorkflowEntity::getChannel)
                 .anyMatch(channel -> channel == Channel.PEC);
 
