@@ -39,8 +39,18 @@ public class CampaignInt {
 
     private String taxonomyCode;
 
+    private String descriptionScope;
+
     @Valid
-    @NotEmpty
-    private List<WorkflowEntity> workflow;
+    @NotNull
+    private WorkflowInt workflow;
+
+    private List<ContactInt> senderContacts;
+
+    private Instant createdAt;
+
+    private PhysicalAddressSearchConfigurationInt physicalAddressSearchConfiguration;
+
+    private DigitalAddressSearchConfigurationInt digitalAddressSearchConfiguration;
 }
 

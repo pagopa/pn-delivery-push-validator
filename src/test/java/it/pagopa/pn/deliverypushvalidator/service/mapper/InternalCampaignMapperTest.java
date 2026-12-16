@@ -8,6 +8,7 @@ import it.pagopa.pn.deliverypushvalidator.generated.openapi.msclient.campaign.mo
 import it.pagopa.pn.deliverypushvalidator.generated.openapi.msclient.campaign.model.DesiredFeedbackType;
 import it.pagopa.pn.deliverypushvalidator.generated.openapi.msclient.campaign.model.RecipientType;
 import it.pagopa.pn.deliverypushvalidator.generated.openapi.msclient.campaign.model.Workflow;
+import it.pagopa.pn.deliverypushvalidator.generated.openapi.msclient.campaign.model.WorkflowStep;
 import org.junit.jupiter.api.Test;
 
 import java.time.Duration;
@@ -18,7 +19,6 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class InternalCampaignMapperTest {
 
@@ -34,12 +34,12 @@ class InternalCampaignMapperTest {
                 .status(CampaignStatus.IN_PROGRESS)
                 .serviceId("service-1")
                 .taxonomyCode("taxonomy")
-                .addWorkflowItem(new Workflow()
+                .workflow(new Workflow().addStepsItem(new WorkflowStep()
                         .channel(ChannelType.IO)
                         .recipientType(Set.of(RecipientType.PF))
                         .timeout("PT1H")
                         .desiredFeedback(Set.of(DesiredFeedbackType.READ))
-                        .includeAttachment(Boolean.TRUE));
+                        .sensitiveContent(Boolean.TRUE)));
 
         CampaignInt internalCampaign = CampaignMapper.toInternalCampaign(campaign);
 
@@ -53,17 +53,17 @@ class InternalCampaignMapperTest {
         assertEquals("service-1", internalCampaign.getServiceId());
         assertEquals("taxonomy", internalCampaign.getTaxonomyCode());
 
-        assertEquals(1, internalCampaign.getWorkflow().size());
-        assertEquals(Duration.ofHours(1), internalCampaign.getWorkflow().getFirst().getTimeout());
-        assertEquals(Set.of(it.pagopa.pn.deliverypushvalidator.dto.ext.datavault.RecipientTypeInt.PF), internalCampaign.getWorkflow().getFirst().getRecipientType());
-        assertEquals(Set.of(it.pagopa.pn.deliverypushvalidator.dto.campaign.DesiredFeedback.READ), internalCampaign.getWorkflow().getFirst().getDesiredFeedback());
-        assertEquals(Boolean.TRUE, internalCampaign.getWorkflow().getFirst().getIncludeAttachment());
-        assertEquals(Channel.IO, internalCampaign.getWorkflow().getFirst().getChannel());
+        assertEquals(1, internalCampaign.getWorkflow().getSteps().size());
+        assertEquals(Duration.ofHours(1), internalCampaign.getWorkflow().getSteps().getFirst().getTimeout());
+        assertEquals(Set.of(it.pagopa.pn.deliverypushvalidator.dto.ext.datavault.RecipientTypeInt.PF), internalCampaign.getWorkflow().getSteps().getFirst().getRecipientType());
+        assertEquals(Set.of(it.pagopa.pn.deliverypushvalidator.dto.campaign.DesiredFeedback.READ), internalCampaign.getWorkflow().getSteps().getFirst().getDesiredFeedback());
+        assertEquals(Boolean.TRUE, internalCampaign.getWorkflow().getSteps().getFirst().getSensitiveContent());
+        assertEquals(Channel.IO, internalCampaign.getWorkflow().getSteps().getFirst().getChannel());
     }
 
     @Test
     void shouldReturnNullWhenCampaignIsNull() {
-        assertNull(CampaignMapper.toInternalCampaign(null));
+        assertNull(CampaignMapper.toInternalCampaign((Campaign) null));
     }
 
     @Test
@@ -74,6 +74,6 @@ class InternalCampaignMapperTest {
         CampaignInt internalCampaign = CampaignMapper.toInternalCampaign(campaign);
 
         assertNull(internalCampaign.getStatus());
-        assertTrue(internalCampaign.getWorkflow().isEmpty());
+        assertNull(internalCampaign.getWorkflow());
     }
 }
