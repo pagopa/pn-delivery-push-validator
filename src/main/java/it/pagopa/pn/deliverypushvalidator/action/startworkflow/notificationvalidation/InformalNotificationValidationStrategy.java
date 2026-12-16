@@ -216,7 +216,7 @@ public class InformalNotificationValidationStrategy extends BaseNotificationVali
     }
 
     private boolean hasAnalogCampaign(CampaignInt internalCampaign) {
-        return internalCampaign.getWorkflow().stream().anyMatch(workflowEntity -> workflowEntity.getChannel().equals(Channel.ANALOG));
+        return internalCampaign.getWorkflow().getSteps().stream().anyMatch(workflowEntity -> workflowEntity.getChannel().equals(Channel.ANALOG));
     }
 
 }

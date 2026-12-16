@@ -3,7 +3,7 @@ package it.pagopa.pn.deliverypushvalidator.middleware.externalclient.pnclient.ca
 import it.pagopa.pn.deliverypushvalidator.dto.campaign.CampaignInt;
 import it.pagopa.pn.deliverypushvalidator.exception.PnCampaignNotFoundException;
 import it.pagopa.pn.deliverypushvalidator.generated.openapi.msclient.campaign.api.CampaignsApi;
-import it.pagopa.pn.deliverypushvalidator.generated.openapi.msclient.campaign.model.Campaign;
+import it.pagopa.pn.deliverypushvalidator.generated.openapi.msclient.campaign.model.GetCampaign200Response;
 import it.pagopa.pn.deliverypushvalidator.service.mapper.CampaignMapper;
 import lombok.CustomLog;
 import lombok.RequiredArgsConstructor;
@@ -22,7 +22,7 @@ public class CampaignClientImpl implements CampaignClient {
     public CampaignInt getCampaign(String campaignId, UUID senderId, Boolean strongly) {
         log.logInvokingExternalService(CLIENT_NAME, INITIALIZE_CAMPAIGN);
         try {
-            Campaign campaign = campaignsApi.getCampaign(campaignId, senderId, strongly);
+            GetCampaign200Response campaign = campaignsApi.getCampaign(campaignId, strongly);
             return CampaignMapper.toInternalCampaign(campaign);
         } catch (HttpClientErrorException e) {
             if (e.getStatusCode().value() == 404) {

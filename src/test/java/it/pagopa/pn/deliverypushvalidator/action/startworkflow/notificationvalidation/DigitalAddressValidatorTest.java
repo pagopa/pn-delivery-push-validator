@@ -6,6 +6,7 @@ import it.pagopa.pn.deliverypushvalidator.dto.address.LegalDigitalAddressInt;
 import it.pagopa.pn.deliverypushvalidator.dto.campaign.CampaignInt;
 import it.pagopa.pn.deliverypushvalidator.dto.campaign.Channel;
 import it.pagopa.pn.deliverypushvalidator.dto.campaign.WorkflowEntity;
+import it.pagopa.pn.deliverypushvalidator.dto.campaign.WorkflowInt;
 import it.pagopa.pn.deliverypushvalidator.dto.ext.datavault.RecipientTypeInt;
 import it.pagopa.pn.deliverypushvalidator.dto.ext.delivery.notification.NotificationInt;
 import it.pagopa.pn.deliverypushvalidator.dto.ext.delivery.notification.NotificationRecipientInt;
@@ -37,7 +38,7 @@ class DigitalAddressValidatorTest {
     @Test
     void validateDigitalAddress_noPecWorkflow_shouldNotThrow() {
         CampaignInt internalCampaign = CampaignInt.builder()
-                .workflow(List.of(WorkflowEntity.builder().channel(Channel.IO).build()))
+                .workflow(WorkflowInt.builder().steps(List.of(WorkflowEntity.builder().channel(Channel.IO).build())).build())
                 .build();
         NotificationInt notification = NotificationInt.builder().build();
 
@@ -47,7 +48,7 @@ class DigitalAddressValidatorTest {
     @Test
     void validateDigitalAddress_nullRecipients_shouldThrow() {
         CampaignInt internalCampaign = CampaignInt.builder()
-                .workflow(List.of(WorkflowEntity.builder().channel(Channel.PEC).build()))
+                .workflow(WorkflowInt.builder().steps(List.of(WorkflowEntity.builder().channel(Channel.PEC).build())).build())
                 .build();
         NotificationInt notification = NotificationInt.builder().recipients(null).build();
 
@@ -57,7 +58,7 @@ class DigitalAddressValidatorTest {
     @Test
     void validateDigitalAddress_pgWithValidDigitalAddress_shouldNotThrow() {
         CampaignInt internalCampaign = CampaignInt.builder()
-                .workflow(List.of(WorkflowEntity.builder().channel(Channel.PEC).build()))
+                .workflow(WorkflowInt.builder().steps(List.of(WorkflowEntity.builder().channel(Channel.PEC).build())).build())
                 .build();
         NotificationRecipientInt recipient = NotificationRecipientInt.builder()
                 .recipientType(RecipientTypeInt.PG)
@@ -71,7 +72,7 @@ class DigitalAddressValidatorTest {
     @Test
     void validateDigitalAddress_pgWithNullDigitalAddress_shouldThrow() {
         CampaignInt internalCampaign = CampaignInt.builder()
-                .workflow(List.of(WorkflowEntity.builder().channel(Channel.PEC).build()))
+                .workflow(WorkflowInt.builder().steps(List.of(WorkflowEntity.builder().channel(Channel.PEC).build())).build())
                 .build();
         NotificationRecipientInt recipient = NotificationRecipientInt.builder()
                 .recipientType(RecipientTypeInt.PG)
@@ -85,7 +86,7 @@ class DigitalAddressValidatorTest {
     @Test
     void validateDigitalAddress_pgWithBlankDigitalAddress_shouldThrow() {
         CampaignInt internalCampaign = CampaignInt.builder()
-                .workflow(List.of(WorkflowEntity.builder().channel(Channel.PEC).build()))
+                .workflow(WorkflowInt.builder().steps(List.of(WorkflowEntity.builder().channel(Channel.PEC).build())).build())
                 .build();
         NotificationRecipientInt recipient = NotificationRecipientInt.builder()
                 .recipientType(RecipientTypeInt.PG)
@@ -99,7 +100,7 @@ class DigitalAddressValidatorTest {
     @Test
     void validateDigitalAddress_notPgRecipient_shouldNotThrow() {
         CampaignInt internalCampaign = CampaignInt.builder()
-                .workflow(List.of(WorkflowEntity.builder().channel(Channel.PEC).build()))
+                .workflow(WorkflowInt.builder().steps(List.of(WorkflowEntity.builder().channel(Channel.PEC).build())).build())
                 .build();
         NotificationRecipientInt recipient = NotificationRecipientInt.builder()
                 .recipientType(RecipientTypeInt.PF)
@@ -113,7 +114,7 @@ class DigitalAddressValidatorTest {
     @Test
     void validateDigitalAddress_multipleRecipients_someWithoutDigitalAddress_shouldThrow() {
         CampaignInt internalCampaign = CampaignInt.builder()
-                .workflow(List.of(WorkflowEntity.builder().channel(Channel.PEC).build()))
+                .workflow(WorkflowInt.builder().steps(List.of(WorkflowEntity.builder().channel(Channel.PEC).build())).build())
                 .build();
         NotificationRecipientInt recipient1 = NotificationRecipientInt.builder()
                 .recipientType(RecipientTypeInt.PG)
@@ -135,7 +136,7 @@ class DigitalAddressValidatorTest {
     @Test
     void validateDigitalAddress_pgWithNullDigitalDomicile_shouldThrow() {
         CampaignInt internalCampaign = CampaignInt.builder()
-                .workflow(List.of(WorkflowEntity.builder().channel(Channel.PEC).build()))
+                .workflow(WorkflowInt.builder().steps(List.of(WorkflowEntity.builder().channel(Channel.PEC).build())).build())
                 .build();
         NotificationRecipientInt recipient = NotificationRecipientInt.builder()
                 .recipientType(RecipientTypeInt.PG)
@@ -149,7 +150,7 @@ class DigitalAddressValidatorTest {
     @Test
     void validateDigitalAddress_emptyRecipients_shouldThrow() {
         CampaignInt internalCampaign = CampaignInt.builder()
-                .workflow(List.of(WorkflowEntity.builder().channel(Channel.PEC).build()))
+                .workflow(WorkflowInt.builder().steps(List.of(WorkflowEntity.builder().channel(Channel.PEC).build())).build())
                 .build();
         NotificationInt notification = NotificationInt.builder().recipients(List.of()).build();
 
@@ -159,7 +160,7 @@ class DigitalAddressValidatorTest {
     @Test
     void validateDigitalAddress_pecWorkflowButFullSearchEnabled_shouldNotThrow() {
         CampaignInt internalCampaign = CampaignInt.builder()
-                .workflow(List.of(WorkflowEntity.builder().channel(Channel.PEC).build()))
+                .workflow(WorkflowInt.builder().steps(List.of(WorkflowEntity.builder().channel(Channel.PEC).build())).build())
                 .build();
         NotificationRecipientInt recipient = NotificationRecipientInt.builder()
                 .recipientType(RecipientTypeInt.PG)

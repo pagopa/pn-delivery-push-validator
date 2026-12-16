@@ -13,6 +13,7 @@ import it.pagopa.pn.deliverypushvalidator.config.PnDeliveryPushValidatorConfigs;
 import it.pagopa.pn.deliverypushvalidator.dto.campaign.CampaignInt;
 import it.pagopa.pn.deliverypushvalidator.dto.campaign.Channel;
 import it.pagopa.pn.deliverypushvalidator.dto.campaign.WorkflowEntity;
+import it.pagopa.pn.deliverypushvalidator.dto.campaign.WorkflowInt;
 import it.pagopa.pn.deliverypushvalidator.dto.ext.addressmanager.NormalizeItemsResultInt;
 import it.pagopa.pn.deliverypushvalidator.dto.ext.addressmanager.NormalizeResultInt;
 import it.pagopa.pn.deliverypushvalidator.dto.ext.delivery.notification.CommunicationType;
@@ -86,7 +87,7 @@ class InformalNotificationValidationStrategyTest {
                 .channel(Channel.ANALOG)
                 .build();
         return CampaignInt.builder()
-                .workflow(List.of(analogWorkflow))
+                .workflow(WorkflowInt.builder().steps(List.of(analogWorkflow)).build())
                 .build();
     }
 
@@ -95,7 +96,7 @@ class InformalNotificationValidationStrategyTest {
                 .channel(Channel.EMAIL)
                 .build();
         return CampaignInt.builder()
-                .workflow(List.of(digitalWorkflow))
+                .workflow(WorkflowInt.builder().steps(List.of(digitalWorkflow)).build())
                 .build();
     }
 
