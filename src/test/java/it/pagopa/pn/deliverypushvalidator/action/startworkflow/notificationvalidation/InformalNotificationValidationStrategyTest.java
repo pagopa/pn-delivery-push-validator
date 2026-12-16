@@ -10,9 +10,10 @@ import it.pagopa.pn.deliverypushvalidator.action.startworkflow.LookupAddressHand
 import it.pagopa.pn.deliverypushvalidator.action.startworkflow.NormalizeAddressHandler;
 import it.pagopa.pn.deliverypushvalidator.action.utils.TimelineUtils;
 import it.pagopa.pn.deliverypushvalidator.config.PnDeliveryPushValidatorConfigs;
-import it.pagopa.pn.deliverypushvalidator.dto.campaign.Campaign;
+import it.pagopa.pn.deliverypushvalidator.dto.campaign.CampaignInt;
 import it.pagopa.pn.deliverypushvalidator.dto.campaign.Channel;
 import it.pagopa.pn.deliverypushvalidator.dto.campaign.WorkflowEntity;
+import it.pagopa.pn.deliverypushvalidator.dto.campaign.WorkflowInt;
 import it.pagopa.pn.deliverypushvalidator.dto.ext.addressmanager.NormalizeItemsResultInt;
 import it.pagopa.pn.deliverypushvalidator.dto.ext.addressmanager.NormalizeResultInt;
 import it.pagopa.pn.deliverypushvalidator.dto.ext.delivery.notification.CommunicationType;
@@ -81,21 +82,21 @@ class InformalNotificationValidationStrategyTest {
     private InformalNotificationValidationStrategy handler;
     private static final String IUN = "TEST-IUN-001";
 
-    private Campaign campaignWithAnalog() {
+    private CampaignInt campaignWithAnalog() {
         WorkflowEntity analogWorkflow = WorkflowEntity.builder()
                 .channel(Channel.ANALOG)
                 .build();
-        return Campaign.builder()
-                .workflow(List.of(analogWorkflow))
+        return CampaignInt.builder()
+                .workflow(WorkflowInt.builder().steps(List.of(analogWorkflow)).build())
                 .build();
     }
 
-    private Campaign campaignWithoutAnalog() {
+    private CampaignInt campaignWithoutAnalog() {
         WorkflowEntity digitalWorkflow = WorkflowEntity.builder()
                 .channel(Channel.EMAIL)
                 .build();
-        return Campaign.builder()
-                .workflow(List.of(digitalWorkflow))
+        return CampaignInt.builder()
+                .workflow(WorkflowInt.builder().steps(List.of(digitalWorkflow)).build())
                 .build();
     }
 
@@ -160,7 +161,7 @@ class InformalNotificationValidationStrategyTest {
     }
 
     /**
-     * Campaign has NO analog channel → lookup and normalize steps are skipped,
+     * CampaignInt has NO analog channel → lookup and normalize steps are skipped,
      * Notification doesn't require payment validation -> payment validation is skipped
      * end-validation action is scheduled immediately
      */
@@ -200,7 +201,7 @@ class InformalNotificationValidationStrategyTest {
     }
 
     /**
-     * Campaign has analog channel, physicalAddressLookUp is FALSE →
+     * CampaignInt has analog channel, physicalAddressLookUp is FALSE →
      * lookup is skipped, normalize proceeds directly.
      */
     @Test
@@ -229,7 +230,7 @@ class InformalNotificationValidationStrategyTest {
     }
 
     /**
-     * Campaign has analog channel, physicalAddressLookUp is TRUE →
+     * CampaignInt has analog channel, physicalAddressLookUp is TRUE →
      * lookup is performed, refreshed notification is used for normalize.
      */
     @Test
@@ -260,7 +261,7 @@ class InformalNotificationValidationStrategyTest {
     }
 
     /**
-     * Campaign has analog channel, usedServices is null →
+     * CampaignInt has analog channel, usedServices is null →
      * lookup is skipped, normalize proceeds directly.
      */
     @Test

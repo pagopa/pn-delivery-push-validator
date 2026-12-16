@@ -11,7 +11,7 @@ import it.pagopa.pn.deliverypushvalidator.action.startworkflow.LookupAddressHand
 import it.pagopa.pn.deliverypushvalidator.action.startworkflow.NormalizeAddressHandler;
 import it.pagopa.pn.deliverypushvalidator.action.utils.TimelineUtils;
 import it.pagopa.pn.deliverypushvalidator.config.PnDeliveryPushValidatorConfigs;
-import it.pagopa.pn.deliverypushvalidator.dto.campaign.Campaign;
+import it.pagopa.pn.deliverypushvalidator.dto.campaign.CampaignInt;
 import it.pagopa.pn.deliverypushvalidator.dto.campaign.Channel;
 import it.pagopa.pn.deliverypushvalidator.dto.ext.addressmanager.NormalizeItemsResultInt;
 import it.pagopa.pn.deliverypushvalidator.dto.ext.delivery.notification.CommunicationType;
@@ -92,17 +92,17 @@ public class InformalNotificationValidationStrategy extends BaseNotificationVali
         PnAuditLogEvent logEvent = generateAuditLog(notification, FIRST_VALIDATION_STEP);
         try {
             attachmentUtils.validateAttachment(notification);
-            Campaign campaign = campaignValidator.validateAndGetCampaign(notification);
+            CampaignInt internalCampaign = campaignValidator.validateAndGetCampaign(notification);
             MDCUtils.addMDCToContextAndExecute(messageValidator.validate(notification)).block();
-            digitalAddressValidator.validateDigitalAddress(notification, campaign);
+            digitalAddressValidator.validateDigitalAddress(notification, internalCampaign);
             logEvent.generateSuccess().log();
 
-            if (hasAnalogCampaign(campaign)) {
+            if (hasAnalogCampaign(internalCampaign)) {
                 NotificationInt refreshed = verifyLookUpAddressAndRefreshNotification(notification);
                 MDCUtils.addMDCToContextAndExecute(addressValidator.requestValidateAndNormalizeAddresses(refreshed)).block();
             } else {
-                generateSkipAuditLog(notification, SECOND_VALIDATION_STEP, "Lookup address validation will be skipped because campaign has no analog channel").generateSuccess().log();
-                generateSkipAuditLog(notification, THIRD_VALIDATION_STEP, "Normalize address validation will be skipped because campaign has no analog channel").generateSuccess().log();
+                generateSkipAuditLog(notification, SECOND_VALIDATION_STEP, "Lookup address validation will be skipped because internalCampaign has no analog channel").generateSuccess().log();
+                generateSkipAuditLog(notification, THIRD_VALIDATION_STEP, "Normalize address validation will be skipped because internalCampaign has no analog channel").generateSuccess().log();
                 this.checkFeatureFlagAndInitializeAndValidateNotificationCost(iun, notification);
             }
 
@@ -215,8 +215,8 @@ public class InformalNotificationValidationStrategy extends BaseNotificationVali
         return notificationInt;
     }
 
-    private boolean hasAnalogCampaign(Campaign campaign) {
-        return campaign.getWorkflow().stream().anyMatch(workflowEntity -> workflowEntity.getChannel().equals(Channel.ANALOG));
+    private boolean hasAnalogCampaign(CampaignInt internalCampaign) {
+        return internalCampaign.getWorkflow().getSteps().stream().anyMatch(workflowEntity -> workflowEntity.getChannel().equals(Channel.ANALOG));
     }
 
 }

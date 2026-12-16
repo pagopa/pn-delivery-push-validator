@@ -1,6 +1,6 @@
 package it.pagopa.pn.deliverypushvalidator.action.startworkflow.notificationvalidation;
 
-import it.pagopa.pn.deliverypushvalidator.dto.campaign.Campaign;
+import it.pagopa.pn.deliverypushvalidator.dto.campaign.CampaignInt;
 import it.pagopa.pn.deliverypushvalidator.dto.campaign.CampaignStatus;
 import it.pagopa.pn.deliverypushvalidator.dto.ext.delivery.notification.NotificationInt;
 import it.pagopa.pn.deliverypushvalidator.dto.ext.delivery.notification.NotificationSenderInt;
@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-class CampaignValidatorImplTest {
+class InternalCampaignValidatorImplTest {
 
     private CampaignService campaignService;
     private CampaignValidatorImpl campaignValidator;
@@ -29,13 +29,13 @@ class CampaignValidatorImplTest {
     @Test
     void validateAndGetCampaign_shouldReturnCampaign_whenCampaignExistsAndIsInProgress() {
         NotificationInt notification = buildNotification("camp1", "sender1");
-        Campaign campaign = mock(Campaign.class);
-        when(campaign.getStatus()).thenReturn(CampaignStatus.IN_PROGRESS);
-        when(campaignService.getCampaignByCampaignIdAndSenderId("camp1", "sender1")).thenReturn(campaign);
+        CampaignInt internalCampaign = mock(CampaignInt.class);
+        when(internalCampaign.getStatus()).thenReturn(CampaignStatus.IN_PROGRESS);
+        when(campaignService.getCampaignByCampaignIdAndSenderId("camp1", "sender1")).thenReturn(internalCampaign);
 
-        Campaign result = campaignValidator.validateAndGetCampaign(notification);
+        CampaignInt result = campaignValidator.validateAndGetCampaign(notification);
 
-        assertEquals(campaign, result);
+        assertEquals(internalCampaign, result);
     }
 
     @Test
@@ -48,21 +48,21 @@ class CampaignValidatorImplTest {
                 PnCampaignValidationException.class,
                 () -> campaignValidator.validateAndGetCampaign(notification)
         );
-        assertEquals("Campaign with id camp2 not found", ex.getProblem().getDetail());
+        assertEquals("CampaignInt with id camp2 not found", ex.getProblem().getDetail());
     }
 
     @Test
     void validateAndGetCampaign_shouldThrowException_whenCampaignIsNotInProgress() {
         NotificationInt notification = buildNotification("camp3", "sender3");
-        Campaign campaign = mock(Campaign.class);
-        when(campaign.getStatus()).thenReturn(CampaignStatus.CANCELED);
-        when(campaignService.getCampaignByCampaignIdAndSenderId("camp3", "sender3")).thenReturn(campaign);
+        CampaignInt internalCampaign = mock(CampaignInt.class);
+        when(internalCampaign.getStatus()).thenReturn(CampaignStatus.CANCELED);
+        when(campaignService.getCampaignByCampaignIdAndSenderId("camp3", "sender3")).thenReturn(internalCampaign);
 
         PnCampaignValidationException ex = assertThrows(
                 PnCampaignValidationException.class,
                 () -> campaignValidator.validateAndGetCampaign(notification)
         );
-        assertEquals("Campaign camp3 has CANCELED status", ex.getProblem().getDetail());
+        assertEquals("CampaignInt camp3 has CANCELED status", ex.getProblem().getDetail());
     }
 
     private NotificationInt buildNotification(String campaignId, String senderId) {

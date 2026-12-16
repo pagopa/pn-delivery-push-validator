@@ -1,7 +1,7 @@
 package it.pagopa.pn.deliverypushvalidator.action.startworkflow.notificationvalidation;
 
 import it.pagopa.pn.commons.exceptions.dto.ProblemError;
-import it.pagopa.pn.deliverypushvalidator.dto.campaign.Campaign;
+import it.pagopa.pn.deliverypushvalidator.dto.campaign.CampaignInt;
 import it.pagopa.pn.deliverypushvalidator.dto.campaign.CampaignStatus;
 import it.pagopa.pn.deliverypushvalidator.dto.ext.delivery.notification.NotificationInt;
 import it.pagopa.pn.deliverypushvalidator.exception.PnCampaignNotFoundException;
@@ -24,35 +24,35 @@ public class CampaignValidatorImpl implements CampaignValidator {
     private final CampaignService campaignService;
 
     @Override
-    public Campaign validateAndGetCampaign(NotificationInt notification) {
+    public CampaignInt validateAndGetCampaign(NotificationInt notification) {
         String campaignId = notification.getCampaignId();
         String senderId = notification.getSender().getPaId();
 
-        log.debug("Validating campaign [campaignId={}] for sender [senderId={}]", campaignId, senderId);
+        log.debug("Validating internalCampaign [campaignId={}] for sender [senderId={}]", campaignId, senderId);
 
-        Campaign campaign = fetchCampaign(campaignId, senderId);
-        validateCampaignStatus(campaign, campaignId);
+        CampaignInt internalCampaign = fetchCampaign(campaignId, senderId);
+        validateCampaignStatus(internalCampaign, campaignId);
 
-        log.debug("Campaign validated successfully [campaignId={}]", campaignId);
-        return campaign;
+        log.debug("CampaignInt validated successfully [campaignId={}]", campaignId);
+        return internalCampaign;
     }
 
-    private Campaign fetchCampaign(String campaignId, String senderId) {
+    private CampaignInt fetchCampaign(String campaignId, String senderId) {
         try {
             return campaignService.getCampaignByCampaignIdAndSenderId(campaignId, senderId);
         } catch (PnCampaignNotFoundException ex) {
             throw handleValidationException(
                     NotificationRefusedErrorCodeInt.CAMPAIGN_NOT_FOUND,
-                    String.format("Campaign with id %s not found", campaignId)
+                    String.format("CampaignInt with id %s not found", campaignId)
             );
         }
     }
 
-    private void validateCampaignStatus(Campaign campaign, String campaignId) {
-        if (!CampaignStatus.IN_PROGRESS.equals(campaign.getStatus())) {
+    private void validateCampaignStatus(CampaignInt internalCampaign, String campaignId) {
+        if (!CampaignStatus.IN_PROGRESS.equals(internalCampaign.getStatus())) {
             throw handleValidationException(
                     NotificationRefusedErrorCodeInt.CAMPAIGN_INVALID_STATUS,
-                    String.format("Campaign %s has %s status", campaignId, campaign.getStatus())
+                    String.format("CampaignInt %s has %s status", campaignId, internalCampaign.getStatus())
             );
         }
     }

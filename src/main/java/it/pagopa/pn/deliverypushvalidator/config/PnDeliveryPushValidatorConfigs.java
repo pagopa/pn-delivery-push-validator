@@ -47,6 +47,7 @@ public class PnDeliveryPushValidatorConfigs {
     private String safeStorageBaseUrl;
     private String deliveryPushBaseUrl;
     private String notificationCostServiceBaseUrl;
+    private String campaignBaseUrl;
     private boolean checkCfEnabled;
     private DataSize checkPdfSize;
     private boolean checkPdfValidEnabled;
