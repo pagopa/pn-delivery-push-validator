@@ -3,7 +3,7 @@ package it.pagopa.pn.deliverypushvalidator.middleware.externalclient.pnclient.ca
 import it.pagopa.pn.deliverypushvalidator.dto.campaign.CampaignInt;
 import it.pagopa.pn.deliverypushvalidator.exception.PnCampaignNotFoundException;
 import it.pagopa.pn.deliverypushvalidator.generated.openapi.msclient.campaign.api.CampaignsApi;
-import it.pagopa.pn.deliverypushvalidator.generated.openapi.msclient.campaign.model.Campaign;
+import it.pagopa.pn.deliverypushvalidator.generated.openapi.msclient.campaign.model.GetCampaign200Response;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -35,7 +35,7 @@ class CampaignClientImplTest {
 
     @Test
     void getCampaignReturnsMappedCampaign() {
-        Campaign campaign = new Campaign()
+        GetCampaign200Response campaign = new GetCampaign200Response()
                 .campaignId(CAMPAIGN_ID)
                 .senderId(SENDER_ID)
                 .title("title")
