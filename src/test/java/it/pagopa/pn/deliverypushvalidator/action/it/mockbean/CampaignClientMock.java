@@ -43,7 +43,7 @@ public class CampaignClientMock implements CampaignClient {
                 .status(status)
                 .serviceId("service789")
                 .taxonomyCode("taxonomy")
-                .workflow(List.of(workflow))
+                .workflow(WorkflowInt.builder().steps(List.of(workflow)).build())
                 .build();
     }
 
@@ -53,7 +53,7 @@ public class CampaignClientMock implements CampaignClient {
                 .recipientType(Set.of(recipientTypes))
                 .timeout(Duration.ofHours(2))
                 .desiredFeedback(Set.of(channel == Channel.ANALOG ? DesiredFeedback.RECEIVED : DesiredFeedback.READ))
-                .includeAttachment(Boolean.FALSE)
+                .sensitiveContent(Boolean.FALSE)
                 .build();
     }
 }

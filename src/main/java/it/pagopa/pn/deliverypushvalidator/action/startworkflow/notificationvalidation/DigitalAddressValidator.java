@@ -23,7 +23,7 @@ public class DigitalAddressValidator {
     private final SearchDigitalDomicileUtils searchDigitalDomicileUtils;
 
     public void validateDigitalAddress(NotificationInt notificationInt, CampaignInt internalCampaign) {
-        boolean hasPecWorkflow = internalCampaign.getWorkflow().stream()
+        boolean hasPecWorkflow = internalCampaign.getWorkflow().getSteps().stream()
                 .map(WorkflowEntity::getChannel)
                 .anyMatch(channel -> channel == Channel.PEC);
 

@@ -14,6 +14,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Objects;
 
 @Service
 @Slf4j
@@ -31,6 +32,7 @@ public class CampaignValidatorImpl implements CampaignValidator {
         log.debug("Validating internalCampaign [campaignId={}] for sender [senderId={}]", campaignId, senderId);
 
         CampaignInt internalCampaign = fetchCampaign(campaignId, senderId);
+        validateCampaignSender(internalCampaign, campaignId, senderId);
         validateCampaignStatus(internalCampaign, campaignId);
 
         log.debug("CampaignInt validated successfully [campaignId={}]", campaignId);
@@ -41,6 +43,15 @@ public class CampaignValidatorImpl implements CampaignValidator {
         try {
             return campaignService.getCampaignByCampaignIdAndSenderId(campaignId, senderId);
         } catch (PnCampaignNotFoundException ex) {
+            throw handleValidationException(
+                    NotificationRefusedErrorCodeInt.CAMPAIGN_NOT_FOUND,
+                    String.format("CampaignInt with id %s not found", campaignId)
+            );
+        }
+    }
+
+    private void validateCampaignSender(CampaignInt internalCampaign, String campaignId, String senderId) {
+        if (!Objects.equals(senderId, internalCampaign.getSenderId())) {
             throw handleValidationException(
                     NotificationRefusedErrorCodeInt.CAMPAIGN_NOT_FOUND,
                     String.format("CampaignInt with id %s not found", campaignId)
