@@ -10,18 +10,18 @@ import java.util.Optional;
 public class AbstractCachedSsmParameterConsumerMock implements ParameterConsumer {
     private static final String PARAMETER_STORE_MVP_CAMPAIGNS = "MVPCampaigns";
     private static final String PARAMETER_STORE_SEARCH_DIGITAL_DOMICILE = "/config/workflow/search-digital-domicile";
-    public static final String CAMPAIGN_ID_DIGITAL_WORKFLOW = "campaign-digital-workflow";
-    public static final String CAMPAIGN_ID_ANALOG_WORKFLOW = "campaign-analog-workflow";
-    public static final String CAMPAIGN_ID_CLOSED = "campaign-closed";
+    public static final String CAMPAIGN_ID_DIGITAL_WORKFLOW = "internalCampaign-digital-workflow";
+    public static final String CAMPAIGN_ID_ANALOG_WORKFLOW = "internalCampaign-analog-workflow";
+    public static final String CAMPAIGN_ID_CLOSED = "internalCampaign-closed";
     public static final String DEFAULT_CAMPAIGN_SENDER_ID = "5b994d4a-0fa8-47ac-9c7b-354f1d44a1ce";
     private static final String JSON_CONFIGURATION_SEARCH_DIGITAL_DOMICILE = "[]";
     private static final String JSON_CAMPAIGNS_PARAMETER_CONSUMER = """
             [
                 {
-                    "campaignId": "campaign-digital-workflow",
+                    "campaignId": "internalCampaign-digital-workflow",
                     "senderId": "5b994d4a-0fa8-47ac-9c7b-354f1d44a1ce",
-                    "title": "campaign for test with digital workflow",
-                    "descriptionScope": "campaign for test",
+                    "title": "internalCampaign for test with digital workflow",
+                    "descriptionScope": "internalCampaign for test",
                     "startDate": "2026-02-01T00:00:00Z",
                     "endDate": "2027-12-31T23:59:59Z",
                     "status": "IN_PROGRESS",
@@ -45,10 +45,10 @@ public class AbstractCachedSsmParameterConsumerMock implements ParameterConsumer
                     ]
                 },
                 {
-                    "campaignId": "campaign-analog-workflow",
+                    "campaignId": "internalCampaign-analog-workflow",
                     "senderId": "5b994d4a-0fa8-47ac-9c7b-354f1d44a1ce",
-                    "title": "campaign for test with analog workflow",
-                    "descriptionScope": "campaign for test",
+                    "title": "internalCampaign for test with analog workflow",
+                    "descriptionScope": "internalCampaign for test",
                     "startDate": "2026-02-01T00:00:00Z",
                     "endDate": "2027-12-31T23:59:59Z",
                     "status": "IN_PROGRESS",
@@ -66,10 +66,10 @@ public class AbstractCachedSsmParameterConsumerMock implements ParameterConsumer
                     ]
                 },
                 {
-                    "campaignId": "campaign-closed",
+                    "campaignId": "internalCampaign-closed",
                     "senderId": "5b994d4a-0fa8-47ac-9c7b-354f1d44a1ce",
-                    "title": "campaign for test closed",
-                    "descriptionScope": "campaign for test",
+                    "title": "internalCampaign for test closed",
+                    "descriptionScope": "internalCampaign for test",
                     "startDate": "2026-02-01T00:00:00Z",
                     "endDate": "2027-12-31T23:59:59Z",
                     "status": "CONCLUDED",
