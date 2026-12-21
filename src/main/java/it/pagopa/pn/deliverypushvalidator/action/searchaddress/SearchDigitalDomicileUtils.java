@@ -1,7 +1,6 @@
 package it.pagopa.pn.deliverypushvalidator.action.searchaddress;
 
 import lombok.AllArgsConstructor;
-import lombok.CustomLog;
 import org.springframework.stereotype.Component;
 import org.springframework.util.CollectionUtils;
 
@@ -11,13 +10,10 @@ import java.util.List;
 
 @Component
 @AllArgsConstructor
-@CustomLog
 public class SearchDigitalDomicileUtils {
 
-    private final SearchDigitalDomicileParameterConsumer searchDigitalDomicileParameterConsumer;
-
     public boolean isPecFullSearchEnabled(Instant sentAt) {
-        List<SearchDigitalDomicileConfig> configs = searchDigitalDomicileParameterConsumer.getSearchDigitalDomicileConfigs();
+        List<SearchDigitalDomicileConfig> configs = null; //ToDo da eliminare, la lista dei domicili verrà recuperata dal client campaign
 
         if (CollectionUtils.isEmpty(configs)) {
             return false;
