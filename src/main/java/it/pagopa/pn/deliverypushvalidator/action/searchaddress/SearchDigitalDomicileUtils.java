@@ -1,39 +1,54 @@
 package it.pagopa.pn.deliverypushvalidator.action.searchaddress;
 
+import it.pagopa.pn.deliverypushvalidator.dto.campaign.Campaign;
+import it.pagopa.pn.deliverypushvalidator.dto.campaign.Channel;
 import lombok.AllArgsConstructor;
-import lombok.CustomLog;
 import org.springframework.stereotype.Component;
-import org.springframework.util.CollectionUtils;
-
-import java.time.Instant;
-import java.util.Comparator;
-import java.util.List;
+import java.util.*;
 
 @Component
 @AllArgsConstructor
-@CustomLog
 public class SearchDigitalDomicileUtils {
 
-    private final SearchDigitalDomicileParameterConsumer searchDigitalDomicileParameterConsumer;
+    private static final List<DigitalAddressSourceInt> FULL_PEC_SOURCES =
+            List.of(DigitalAddressSourceInt.GENERAL,
+                    DigitalAddressSourceInt.PLATFORM,
+                    DigitalAddressSourceInt.SPECIAL);
 
-    public boolean isPecFullSearchEnabled(Instant sentAt) {
-        List<SearchDigitalDomicileConfig> configs = searchDigitalDomicileParameterConsumer.getSearchDigitalDomicileConfigs();
+    public boolean isPecFullSearchEnabled(Campaign campaign) {
+        Objects.requireNonNull(campaign, "campaign cannot be null");
 
-        if (CollectionUtils.isEmpty(configs)) {
+        var configuration = campaign.getDigitalAddressSearchConfiguration();
+        if (configuration == null) {
             return false;
-        } else {
-            SearchDigitalDomicileConfig activeSearchDigitalDomicileConfig = configs.stream()
-                    .filter(internalConfig -> !sentAt.isBefore(internalConfig.getValidFrom())) // !isBefore per accettare anche il caso in cui sentAt == validFrom
-                    .max(Comparator.comparing(SearchDigitalDomicileConfig::getValidFrom))
-                    .orElse(null);
-
-            if (activeSearchDigitalDomicileConfig == null) {
-                return false;
-            }
-
-            boolean fullSearchEnabled = activeSearchDigitalDomicileConfig.getPec().stream().toList().containsAll(List.of(DigitalAddressSourceInt.GENERAL, DigitalAddressSourceInt.PLATFORM, DigitalAddressSourceInt.SPECIAL));
-
-            return fullSearchEnabled;
         }
+
+        EnumSet<DigitalAddressSourceInt> sources =
+                EnumSet.noneOf(DigitalAddressSourceInt.class);
+        sources.addAll(getSources(campaign, Channel.PEC));
+
+        return sources.containsAll(FULL_PEC_SOURCES);
+    }
+
+    public List<DigitalAddressSourceInt> getSources(
+            Campaign campaign,
+            Channel channel
+    ) {
+        Objects.requireNonNull(campaign, "campaign cannot be empty");
+        Objects.requireNonNull(channel, "channel cannot be empty");
+
+        var configuration = Objects.requireNonNull(
+                campaign.getDigitalAddressSearchConfiguration(),
+                "digitalAddressSearchConfiguration cannot be empty"
+        );
+
+        List<DigitalAddressSourceInt> sources = switch (channel) {
+            case PEC -> Objects.requireNonNull(configuration.getPec());
+            case SMS -> Objects.requireNonNull(configuration.getSms());
+            case EMAIL -> Objects.requireNonNull(configuration.getEmail());
+            default -> List.of();
+        };
+
+        return List.copyOf(sources);
     }
 }

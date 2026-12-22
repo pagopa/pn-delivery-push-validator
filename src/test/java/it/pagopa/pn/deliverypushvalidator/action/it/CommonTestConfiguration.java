@@ -2,12 +2,8 @@ package it.pagopa.pn.deliverypushvalidator.action.it;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import it.pagopa.pn.commons.configs.MVPParameterConsumer;
+import it.pagopa.pn.commons.db.campaign.entity.*;
 import it.pagopa.pn.commons.db.campaign.provider.CampaignServiceCachedProvider;
-import it.pagopa.pn.commons.db.campaign.entity.CampaignChannel;
-import it.pagopa.pn.commons.db.campaign.entity.CampaignEntity;
-import it.pagopa.pn.commons.db.campaign.entity.CampaignStatus;
-import it.pagopa.pn.commons.db.campaign.entity.DesiredFeedback;
-import it.pagopa.pn.commons.db.campaign.entity.WorkflowEntity;
 import it.pagopa.pn.commons.exceptions.PnCampaignNotFoundException;
 import it.pagopa.pn.deliverypushvalidator.action.it.mockbean.*;
 import it.pagopa.pn.deliverypushvalidator.action.it.utils.TestUtils;
@@ -15,7 +11,6 @@ import it.pagopa.pn.deliverypushvalidator.action.refused.InformalNotificationRef
 import it.pagopa.pn.deliverypushvalidator.action.refused.LegalNotificationRefusedStrategy;
 import it.pagopa.pn.deliverypushvalidator.action.refused.NotificationRefusedActionHandler;
 import it.pagopa.pn.deliverypushvalidator.action.refused.RefusalCostPolicyProvider;
-import it.pagopa.pn.deliverypushvalidator.action.searchaddress.SearchDigitalDomicileParameterConsumer;
 import it.pagopa.pn.deliverypushvalidator.action.searchaddress.SearchDigitalDomicileUtils;
 import it.pagopa.pn.deliverypushvalidator.action.startworkflow.*;
 import it.pagopa.pn.deliverypushvalidator.action.startworkflow.notificationvalidation.*;
@@ -24,17 +19,13 @@ import it.pagopa.pn.deliverypushvalidator.action.utils.NotificationUtils;
 import it.pagopa.pn.deliverypushvalidator.action.utils.TimelineUtils;
 import it.pagopa.pn.deliverypushvalidator.config.PnDeliveryPushValidatorConfigs;
 import it.pagopa.pn.deliverypushvalidator.config.SendMoreThan20GramsParameterConsumer;
+import it.pagopa.pn.deliverypushvalidator.dto.ext.delivery.notification.CommunicationType;
 import it.pagopa.pn.deliverypushvalidator.legalfact.DocumentComposition;
 import it.pagopa.pn.deliverypushvalidator.logtest.ConsoleAppenderCustom;
 import it.pagopa.pn.deliverypushvalidator.middleware.queue.consumer.*;
-import it.pagopa.pn.deliverypushvalidator.middleware.queue.consumer.handler.action.DocumentCreationResponseEventHandler;
-import it.pagopa.pn.deliverypushvalidator.middleware.queue.consumer.handler.action.NotificationRefusedHandler;
-import it.pagopa.pn.deliverypushvalidator.middleware.queue.consumer.handler.action.NotificationValidationHandler;
-import it.pagopa.pn.deliverypushvalidator.middleware.queue.consumer.handler.action.PostValidationCompletedActionHandler;
-import it.pagopa.pn.deliverypushvalidator.middleware.queue.consumer.handler.action.ReceivedLegalFactGenerationHandler;
+import it.pagopa.pn.deliverypushvalidator.middleware.queue.consumer.handler.action.*;
 import it.pagopa.pn.deliverypushvalidator.middleware.queue.consumer.router.EventHandlerRegistry;
 import it.pagopa.pn.deliverypushvalidator.middleware.queue.consumer.router.EventRouter;
-import it.pagopa.pn.deliverypushvalidator.dto.ext.delivery.notification.CommunicationType;
 import it.pagopa.pn.deliverypushvalidator.middleware.queue.producer.abstractions.actionspool.impl.TimeParams;
 import it.pagopa.pn.deliverypushvalidator.middleware.responsehandler.AddressManagerResponseHandler;
 import it.pagopa.pn.deliverypushvalidator.middleware.responsehandler.DocumentCreationResponseHandler;
@@ -142,9 +133,7 @@ import static org.awaitility.Awaitility.setDefaultTimeout;
         CampaignServiceImpl.class,
         DigitalAddressValidator.class,
         CommunicationTypeChecker.class,
-        SearchDigitalDomicileUtils.class,
-        SearchDigitalDomicileParameterConsumer.class
-})
+        SearchDigitalDomicileUtils.class})
 @ExtendWith(SpringExtension.class)
 @TestPropertySource(value = "classpath:/application-testIT.properties")
 @DirtiesContext
