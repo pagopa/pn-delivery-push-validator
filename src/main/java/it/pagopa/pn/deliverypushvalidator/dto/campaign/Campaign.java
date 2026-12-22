@@ -43,7 +43,6 @@ public class Campaign {
     @NotEmpty
     private List<WorkflowEntity> workflow;
 
-    @Valid
     private DigitalAddressSearchConfiguration digitalAddressSearchConfiguration;
 }
 
