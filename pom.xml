@@ -10,7 +10,7 @@
 	<artifactId>pn-delivery-push-validator</artifactId>
 	<version>1.6.0-SNAPSHOT</version>
 	<name>pn-delivery-push-validator</name>
-	<description>PN Microservice to manage validaton process</description>
+	<description>PN Microservice to manage validation process</description>
 	<scm>
 		<connection>${git.conn}</connection>
 		<developerConnection>${git.devConn}</developerConnection>
@@ -417,6 +417,43 @@
 							</configOptions>
 							<modelPackage>${project.groupId}.deliverypushvalidator.generated.openapi.msclient.externalregistry.model</modelPackage>
 							<apiPackage>${project.groupId}.deliverypushvalidator.generated.openapi.msclient.externalregistry.api</apiPackage>
+						</configuration>
+					</execution>
+
+					<!-- OPEN API CLIENT PN-CAMPAIGN -->
+					<execution>
+						<phase>generate-resources</phase>
+						<id>generate-client-pn-campaign</id>
+						<goals>
+							<goal>generate</goal>
+						</goals>
+						<configuration>
+							<inputSpec>https://raw.githubusercontent.com/pagopa/pn-campaign/2efcbf25d28158e411f39de5f7e0f5e362f284b0/docs/openapi/api-private.yaml</inputSpec>
+							<templateDirectory>${project.build.directory}/dependency-resources/scripts/openapi/templates/7.4.0/client</templateDirectory>
+							<skipValidateSpec>true</skipValidateSpec>
+							<generatorName>java</generatorName>
+							<library>resttemplate</library>
+							<generateApiTests>false</generateApiTests>
+							<generateModelTests>false</generateModelTests>
+							<additionalProperties>removeEnumValuePrefix=false</additionalProperties>
+							<typeMappings>
+								<typeMapping>OffsetDateTime=java.time.Instant</typeMapping>
+							</typeMappings>
+							<additionalProperties>removeEnumValuePrefix=false</additionalProperties>
+							<configOptions>
+								<useJakartaEe>true</useJakartaEe>
+								<swaggerAnnotations>false</swaggerAnnotations>
+								<openApiNullable>false</openApiNullable>
+								<dateLibrary>java8</dateLibrary>
+								<delegatePattern>true</delegatePattern>
+								<annotationLibrary>none</annotationLibrary>
+								<documentationProvider>source</documentationProvider>
+								<openApiNullable>false</openApiNullable>
+								<skipDefaultInterface>false</skipDefaultInterface>
+								<useTags>true</useTags>
+							</configOptions>
+							<apiPackage>${project.groupId}.deliverypushvalidator.generated.openapi.msclient.campaign.api</apiPackage>
+							<modelPackage>${project.groupId}.deliverypushvalidator.generated.openapi.msclient.campaign.model</modelPackage>
 						</configuration>
 					</execution>
 
