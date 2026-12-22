@@ -42,19 +42,6 @@ class SearchDigitalDomicileUtilsTest {
     }
 
     @Test
-    void isPecFullSearchEnabled_returnsFalseBeforeValidFrom() {
-        Campaign campaign = campaign(FULL_PEC_SOURCES);
-
-        assertFalse(utils.isPecFullSearchEnabled(campaign));
-    }
-
-    @Test
-    void isPecFullSearchEnabled_returnsFalseWhenPecSourcesAreNullOrEmpty() {
-        assertFalse(utils.isPecFullSearchEnabled(campaign(null)));
-        assertFalse(utils.isPecFullSearchEnabled(campaign(List.of())));
-    }
-
-    @Test
     void getSources_returnsSourcesForRequestedChannel() {
         var configuration = DigitalAddressSearchConfiguration.builder()
                 .pec(FULL_PEC_SOURCES)

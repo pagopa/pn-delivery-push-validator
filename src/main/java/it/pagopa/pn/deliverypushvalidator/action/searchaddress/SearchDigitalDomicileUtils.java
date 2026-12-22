@@ -43,15 +43,12 @@ public class SearchDigitalDomicileUtils {
         );
 
         List<DigitalAddressSourceInt> sources = switch (channel) {
-            case PEC -> configuration.getPec();
-            case EMAIL -> configuration.getEmail();
-            case SMS -> configuration.getSms();
+            case PEC -> Objects.requireNonNull(configuration.getPec());
+            case SMS -> Objects.requireNonNull(configuration.getSms());
+            case EMAIL -> Objects.requireNonNull(configuration.getEmail());
             default -> List.of();
         };
 
-        if (sources == null) {
-            return List.of();
-        }
         return List.copyOf(sources);
     }
 }
