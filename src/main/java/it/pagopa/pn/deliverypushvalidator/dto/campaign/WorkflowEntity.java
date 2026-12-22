@@ -18,5 +18,5 @@ public class WorkflowEntity {
     private Set<RecipientTypeInt> recipientType;
     private Duration timeout;
     private Set<DesiredFeedback> desiredFeedback;
-    private Boolean includeAttachment;
+    private Boolean sensitiveContent;
 }

@@ -15,7 +15,7 @@ import java.util.List;
 @Builder(toBuilder = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class Campaign {
+public class CampaignInt {
 
     @NotEmpty
     private String campaignId;
@@ -39,8 +39,18 @@ public class Campaign {
 
     private String taxonomyCode;
 
+    private String descriptionScope;
+
     @Valid
-    @NotEmpty
-    private List<WorkflowEntity> workflow;
+    @NotNull
+    private WorkflowInt workflow;
+
+    private List<ContactInt> senderContacts;
+
+    private Instant createdAt;
+
+    private PhysicalAddressSearchConfigurationInt physicalAddressSearchConfiguration;
+
+    private DigitalAddressSearchConfigurationInt digitalAddressSearchConfiguration;
 }
 
