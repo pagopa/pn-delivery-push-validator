@@ -4,8 +4,6 @@ import it.pagopa.pn.deliverypushvalidator.dto.campaign.Campaign;
 import it.pagopa.pn.deliverypushvalidator.dto.campaign.Channel;
 import it.pagopa.pn.deliverypushvalidator.dto.campaign.DigitalAddressSearchConfiguration;
 import org.junit.jupiter.api.Test;
-
-import java.time.Instant;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -14,10 +12,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class SearchDigitalDomicileUtilsTest {
 
-    private static final Instant VALID_FROM =
-            Instant.parse("2024-01-01T00:00:00Z");
-    private static final Instant SENT_AT =
-            Instant.parse("2024-01-02T00:00:00Z");
     private static final List<DigitalAddressSourceInt> FULL_PEC_SOURCES =
             List.of(DigitalAddressSourceInt.GENERAL,
                     DigitalAddressSourceInt.PLATFORM,
@@ -29,21 +23,14 @@ class SearchDigitalDomicileUtilsTest {
     @Test
     void isPecFullSearchEnabled_returnsFalseWhenConfigurationIsMissing() {
         assertFalse(utils.isPecFullSearchEnabled(
-                SENT_AT, Campaign.builder().build()));
+                Campaign.builder().build()));
     }
 
     @Test
     void isPecFullSearchEnabled_returnsTrueForValidFullSearchConfiguration() {
         Campaign campaign = campaign(FULL_PEC_SOURCES);
 
-        assertTrue(utils.isPecFullSearchEnabled(SENT_AT, campaign));
-    }
-
-    @Test
-    void isPecFullSearchEnabled_returnsTrueAtExactValidFromBoundary() {
-        Campaign campaign = campaign(FULL_PEC_SOURCES);
-
-        assertTrue(utils.isPecFullSearchEnabled(VALID_FROM, campaign));
+        assertTrue(utils.isPecFullSearchEnabled(campaign));
     }
 
     @Test
@@ -51,23 +38,20 @@ class SearchDigitalDomicileUtilsTest {
         Campaign campaign = campaign(
                 List.of(DigitalAddressSourceInt.GENERAL));
 
-        assertFalse(utils.isPecFullSearchEnabled(SENT_AT, campaign));
+        assertFalse(utils.isPecFullSearchEnabled(campaign));
     }
 
     @Test
     void isPecFullSearchEnabled_returnsFalseBeforeValidFrom() {
         Campaign campaign = campaign(FULL_PEC_SOURCES);
 
-        assertFalse(utils.isPecFullSearchEnabled(
-                VALID_FROM.minusNanos(1), campaign));
+        assertFalse(utils.isPecFullSearchEnabled(campaign));
     }
 
     @Test
     void isPecFullSearchEnabled_returnsFalseWhenPecSourcesAreNullOrEmpty() {
-        assertFalse(utils.isPecFullSearchEnabled(
-                SENT_AT, campaign(null)));
-        assertFalse(utils.isPecFullSearchEnabled(
-                SENT_AT, campaign(List.of())));
+        assertFalse(utils.isPecFullSearchEnabled(campaign(null)));
+        assertFalse(utils.isPecFullSearchEnabled(campaign(List.of())));
     }
 
     @Test
@@ -102,7 +86,6 @@ class SearchDigitalDomicileUtilsTest {
                 .senderId("senderId")
                 .digitalAddressSearchConfiguration(
                         DigitalAddressSearchConfiguration.builder()
-                                .validFrom(SearchDigitalDomicileUtilsTest.VALID_FROM)
                                 .pec(pecSources)
                                 .build())
                 .build();

@@ -4,7 +4,6 @@ import it.pagopa.pn.deliverypushvalidator.dto.campaign.Campaign;
 import it.pagopa.pn.deliverypushvalidator.dto.campaign.Channel;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Component;
-import java.time.Instant;
 import java.util.*;
 
 @Component
@@ -16,22 +15,11 @@ public class SearchDigitalDomicileUtils {
                     DigitalAddressSourceInt.PLATFORM,
                     DigitalAddressSourceInt.SPECIAL);
 
-    public boolean isPecFullSearchEnabled(Instant sentAt, Campaign campaign) {
-        Objects.requireNonNull(sentAt, "sentAt cannot be null");
+    public boolean isPecFullSearchEnabled(Campaign campaign) {
         Objects.requireNonNull(campaign, "campaign cannot be null");
 
         var configuration = campaign.getDigitalAddressSearchConfiguration();
         if (configuration == null) {
-            return false;
-        }
-
-        var validFrom = Objects.requireNonNull(
-                configuration.getValidFrom(),
-                "validFrom cannot be null"
-        );
-
-        // Esclude la configurazione se validFrom > sentAt; accetta anche sentAt == validFrom.
-        if (sentAt.isBefore(validFrom)) {
             return false;
         }
 
@@ -58,11 +46,11 @@ public class SearchDigitalDomicileUtils {
             case PEC -> configuration.getPec();
             case EMAIL -> configuration.getEmail();
             case SMS -> configuration.getSms();
-            default -> List.of(); //ToDo da verificare se dobbiamo tornare una lista vuota o errore o SPECIAL
+            default -> List.of();
         };
 
         if (sources == null) {
-            return List.of(); //ToDo da verificare se dobbiamo tornare una lista vuota o errore o SPECIAL
+            return List.of();
         }
         return List.copyOf(sources);
     }
