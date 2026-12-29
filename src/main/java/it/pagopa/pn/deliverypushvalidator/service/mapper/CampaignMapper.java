@@ -35,6 +35,7 @@ public final class CampaignMapper {
                         .filter(Objects::nonNull)
                         .map(CampaignMapper::toInternalWorkflowEntity)
                         .toList())
+                //ToDo: mappare il campo digitalAddressSearchConfiguration, aggiornare il commitId del client di campaign
                 .build();
     }
 

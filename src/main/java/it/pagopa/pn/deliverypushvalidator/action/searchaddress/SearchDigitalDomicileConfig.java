@@ -12,7 +12,8 @@ import java.util.List;
 @Data
 public class SearchDigitalDomicileConfig {
     private Instant validFrom;
-    List<DigitalAddressSourceInt> pec;
-    List<DigitalAddressSourceInt> sms;
-    List<DigitalAddressSourceInt> email;
+    private List<DigitalAddressSourceInt> pec;
+    private List<DigitalAddressSourceInt> sms;
+    private List<DigitalAddressSourceInt> email;
+    private boolean sercqEnabled;
 }
