@@ -166,7 +166,7 @@ class DigitalAddressValidatorTest {
                 .digitalDomicile(null)
                 .build();
         NotificationInt notification = NotificationInt.builder().recipients(List.of(recipient)).build();
-        when(searchDigitalDomicileUtils.isPecFullSearchEnabled(notification.getSentAt())).thenReturn(true);
+        when(searchDigitalDomicileUtils.isPecFullSearchEnabled(campaign)).thenReturn(true);
 
         assertDoesNotThrow(() -> validator.validateDigitalAddress(notification, campaign));
     }
