@@ -1,11 +1,8 @@
 package it.pagopa.pn.deliverypushvalidator.config;
 
-import it.pagopa.pn.commons.abstractions.ParameterConsumer;
 import it.pagopa.pn.commons.db.campaign.CampaignProvider;
 import it.pagopa.pn.commons.db.campaign.entity.CampaignEntity;
 import it.pagopa.pn.commons.db.campaign.provider.CampaignServiceCachedProvider;
-import it.pagopa.pn.deliverypushvalidator.action.searchaddress.SearchDigitalDomicileConfigProvider;
-import it.pagopa.pn.deliverypushvalidator.action.searchaddress.SearchDigitalDomicileParameterConsumer;
 import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -33,15 +30,6 @@ public class AwsDependentProvidersConfiguration {
     static class MockBeans {
 
         @Bean
-        SearchDigitalDomicileConfigProvider mockSearchDigitalDomicileConfigProvider() {
-            log.info("Local AWS environment: SearchDigitalDomicile SSM consumer disabled");
-            return () -> {
-                throw new IllegalStateException(
-                        "SearchDigitalDomicile is not available in the local AWS environment");
-            };
-        }
-
-        @Bean
         CampaignProvider mockCampaignProvider() {
             log.info("Local AWS environment: campaign provider disabled");
             return new CampaignProvider() {
@@ -63,14 +51,7 @@ public class AwsDependentProvidersConfiguration {
 
     @Configuration(proxyBeanMethods = false)
     @ConditionalOnExpression("!'${AWS_REGIONCODE:}'.trim().isEmpty()")
-    @Slf4j
     static class RealBeans {
-
-        @Bean
-        SearchDigitalDomicileConfigProvider searchDigitalDomicileConfigProvider(
-                ParameterConsumer parameterConsumer) {
-            return new SearchDigitalDomicileParameterConsumer(parameterConsumer);
-        }
 
         @Bean
         CampaignProvider campaignProvider(
