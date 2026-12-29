@@ -1,11 +1,11 @@
 package it.pagopa.pn.deliverypushvalidator.service.impl;
 
-import it.pagopa.pn.commons.db.campaign.provider.CampaignServiceCachedProvider;
 import it.pagopa.pn.commons.db.campaign.entity.CampaignChannel;
 import it.pagopa.pn.commons.db.campaign.entity.CampaignEntity;
 import it.pagopa.pn.commons.db.campaign.entity.CampaignStatus;
 import it.pagopa.pn.commons.db.campaign.entity.DesiredFeedback;
 import it.pagopa.pn.commons.db.campaign.entity.WorkflowEntity;
+import it.pagopa.pn.commons.db.campaign.CampaignProvider;
 import it.pagopa.pn.deliverypushvalidator.dto.campaign.Campaign;
 import it.pagopa.pn.deliverypushvalidator.dto.campaign.Channel;
 import it.pagopa.pn.deliverypushvalidator.exception.PnCampaignNotFoundException;
@@ -32,7 +32,7 @@ class CampaignServiceImplTest {
     private static final String SENDER_ID = "sender-id";
 
     @Mock
-    private CampaignServiceCachedProvider campaignServiceCachedProvider;
+    private CampaignProvider campaignServiceCachedProvider;
 
     @InjectMocks
     private CampaignServiceImpl campaignService;
