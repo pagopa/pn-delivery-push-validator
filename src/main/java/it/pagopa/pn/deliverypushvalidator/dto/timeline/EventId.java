@@ -1,6 +1,7 @@
 package it.pagopa.pn.deliverypushvalidator.dto.timeline;
 
 import it.pagopa.pn.deliverypushvalidator.dto.documentcreation.DocumentCreationTypeInt;
+import it.pagopa.pn.deliverypushvalidator.dto.timeline.details.AnalogAddressSourceInt;
 import it.pagopa.pn.deliverypushvalidator.dto.timeline.details.ContactPhaseInt;
 import it.pagopa.pn.deliverypushvalidator.dto.timeline.details.DeliveryModeInt;
 import lombok.*;
@@ -25,4 +26,5 @@ public class EventId {
     private Boolean isFirstSendRetry;
     private String relatedTimelineId;
     private Boolean optin;
+    private AnalogAddressSourceInt analogAddressSource;
 }
