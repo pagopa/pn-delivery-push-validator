@@ -310,4 +310,23 @@ class TimelineUtilsTest {
                 () -> Assertions.assertEquals(AnalogAddressSourceInt.SPECIAL, ((ValidateNormalizeAddressDetailsInt) actual.getDetails()).getAnalogAddressSource())
         );
     }
+
+    @Test
+    void buildNormalizeAddressFailure() {
+        NotificationInt notification = buildNotification();
+        PhysicalAddressInt physicalAddressInt = buildPhysicalAddressInt();
+        String elementId = "NORMALIZE_ADDRESS_FAILURE.IUN_Example_IUN_1234_Test.RECINDEX_0.SOURCE_GENERAL";
+        String error = "Address normalization failed due to invalid format";
+        TimelineElementInternal actual = timelineUtils.buildNormalizeAddressFailure(notification, 0, physicalAddressInt, AnalogAddressSourceInt.GENERAL, error);
+        NormalizeAddressFailureDetailsInt details = (NormalizeAddressFailureDetailsInt) actual.getDetails();
+        Assertions.assertAll(
+                () -> Assertions.assertEquals(elementId, actual.getElementId()),
+                () -> Assertions.assertEquals(TimelineElementCategoryInt.NORMALIZE_ADDRESS_FAILURE, actual.getCategory()),
+                () -> Assertions.assertNotNull(actual.getDetails()),
+                () -> Assertions.assertEquals(physicalAddressInt, details.getPhysicalAddress()),
+                () -> Assertions.assertEquals(AnalogAddressSourceInt.GENERAL, details.getAnalogAddressSource()),
+                () -> Assertions.assertEquals(0, details.getRecIndex()),
+                () -> Assertions.assertEquals(error, details.getErrorDetails())
+        );
+    }
 }

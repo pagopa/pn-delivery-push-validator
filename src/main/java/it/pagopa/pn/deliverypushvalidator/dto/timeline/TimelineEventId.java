@@ -135,6 +135,18 @@ public enum TimelineEventId {
                     .withRecIndex(eventId.getRecIndex())
                     .build();
         }
+    },
+
+    NORMALIZE_ADDRESS_FAILURE("NORMALIZE_ADDRESS_FAILURE") {
+        @Override
+        public String buildEventId(EventId eventId) {
+            return new TimelineEventIdBuilder()
+                    .withCategory(this.getValue())
+                    .withIun(eventId.getIun())
+                    .withRecIndex(eventId.getRecIndex())
+                    .withAnalogAddressSource(eventId.getAnalogAddressSource())
+                    .build();
+        }
     };
 
     public String buildEventId(EventId eventId) {

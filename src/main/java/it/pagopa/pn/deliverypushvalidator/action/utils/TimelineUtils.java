@@ -244,6 +244,33 @@ public class TimelineUtils {
         return buildTimeline(notification, TimelineElementCategoryInt.PUBLIC_REGISTRY_VALIDATION_RESPONSE, eventId, details);
     }
 
+    public TimelineElementInternal buildNormalizeAddressFailure(
+            NotificationInt notification,
+            int recIndex,
+            PhysicalAddressInt physicalAddress,
+            AnalogAddressSourceInt analogAddressSource,
+            String errorDetails
+    ) {
+        String eventId = TimelineEventId.NORMALIZE_ADDRESS_FAILURE.buildEventId(
+                EventId.builder()
+                        .iun(notification.getIun())
+                        .recIndex(recIndex)
+                        .analogAddressSource(analogAddressSource)
+                        .build()
+        );
+
+        log.debug("buildNormalizeAddressFailure - iun={}", notification.getIun());
+
+        NormalizeAddressFailureDetailsInt details = NormalizeAddressFailureDetailsInt.builder()
+                .recIndex(recIndex)
+                .physicalAddress(physicalAddress)
+                .analogAddressSource(analogAddressSource)
+                .errorDetails(errorDetails)
+                .build();
+
+        return buildTimeline(notification, TimelineElementCategoryInt.NORMALIZE_ADDRESS_FAILURE, eventId, details);
+    }
+
     public List<LegalFactsIdInt> singleLegalFactId(String legalFactKey, LegalFactCategoryInt type) {
         return Collections.singletonList(LegalFactsIdInt.builder()
                 .key(legalFactKey)
