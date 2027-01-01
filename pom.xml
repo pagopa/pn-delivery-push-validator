@@ -232,10 +232,7 @@
 						</goals>
 						<phase>generate-resources</phase>
 						<configuration>
-							<!--
-								OpenAPI spec for pn-timeline-service is pinned to commit 698575b05201f41fd050cd3a86aaa58216bce820.
-								This version includes support for communicationType in timeline elements.
-							-->
+							<!-- TODO: aggiornare commitID -->
 							<inputSpec>
 								https://raw.githubusercontent.com/pagopa/pn-timeline-service/698575b05201f41fd050cd3a86aaa58216bce820/docs/openapi/pn-timeline-service-private.yaml
 							</inputSpec>

@@ -204,20 +204,27 @@ class TimelineUtilsTest {
     @Test
     void buildNationalRegistryValidationResponse() {
         NotificationInt notification = buildNotification();
+        PhysicalAddressInt physicalAddressInt = buildPhysicalAddressInt();
         NationalRegistriesResponse response = NationalRegistriesResponse.builder()
                 .correlationId("CorrelationId")
-                .physicalAddress(buildPhysicalAddressInt())
+                .physicalAddress(physicalAddressInt)
                 .registry("ANPR")
                 .recIndex(1)
+                .error("Error")
                 .build();
         TimelineElementInternal actual = timelineUtils.buildNationalRegistryValidationResponse(notification, response);
         String timelineEventIdExpected = "NATIONAL_REGISTRY_VALIDATION_RESPONSE.RECINDEX_1.CORRELATIONID_CorrelationId";
 
+        PublicRegistryValidationResponseDetailsInt details = (PublicRegistryValidationResponseDetailsInt) actual.getDetails();
         Assertions.assertAll(
                 () -> Assertions.assertEquals("Example_IUN_1234_Test", actual.getIun()),
                 () -> Assertions.assertEquals(timelineEventIdExpected, actual.getElementId()),
                 () -> Assertions.assertEquals("TEST_PA_ID", actual.getPaId()),
-                () -> Assertions.assertEquals(CommunicationType.INFORMAL, actual.getCommunicationType())
+                () -> Assertions.assertEquals(CommunicationType.INFORMAL, actual.getCommunicationType()),
+                () -> Assertions.assertEquals(physicalAddressInt, details.getPhysicalAddress()),
+                () -> Assertions.assertEquals("ANPR", details.getRegistry()),
+                () -> Assertions.assertEquals(1, details.getRecIndex()),
+                () -> Assertions.assertEquals("Error", details.getErrorDetails())
         );
     }
 
@@ -286,6 +293,59 @@ class TimelineUtilsTest {
                 () -> Assertions.assertNotNull(actual.getDetails()),
                 () -> Assertions.assertInstanceOf(NotificationCostValidationResponseDetailsInt.class, actual.getDetails()),
                 () -> Assertions.assertEquals(CommunicationType.INFORMAL, actual.getCommunicationType())
+        );
+    }
+
+    @Test
+    void buildValidateAndNormalizeAddressTimelineElement() {
+        NotificationInt notification = buildNotification();
+        String elementId = "VALIDATE_AND_NORMALIZE_ADDRESS.IUN_Example_IUN_1234_Test";
+        TimelineElementInternal actual = timelineUtils.buildValidateAndNormalizeAddressTimelineElement(notification, elementId, AnalogAddressSourceInt.SPECIAL);
+
+        Assertions.assertAll(
+                () -> Assertions.assertEquals(elementId, actual.getElementId()),
+                () -> Assertions.assertEquals(TimelineElementCategoryInt.VALIDATE_NORMALIZE_ADDRESSES_REQUEST, actual.getCategory()),
+                () -> Assertions.assertNotNull(actual.getDetails()),
+                () -> Assertions.assertInstanceOf(ValidateNormalizeAddressDetailsInt.class, actual.getDetails()),
+                () -> Assertions.assertEquals(AnalogAddressSourceInt.SPECIAL, ((ValidateNormalizeAddressDetailsInt) actual.getDetails()).getAnalogAddressSource())
+        );
+    }
+
+    @Test
+    void buildNormalizeAddressFailure() {
+        NotificationInt notification = buildNotification();
+        PhysicalAddressInt physicalAddressInt = buildPhysicalAddressInt();
+        String elementId = "NORMALIZE_ADDRESS_FAILURE.IUN_Example_IUN_1234_Test.RECINDEX_0.SOURCE_GENERAL";
+        String error = "Address normalization failed due to invalid format";
+        TimelineElementInternal actual = timelineUtils.buildNormalizeAddressFailure(notification, 0, physicalAddressInt, AnalogAddressSourceInt.GENERAL, error);
+        NormalizeAddressFailureDetailsInt details = (NormalizeAddressFailureDetailsInt) actual.getDetails();
+        Assertions.assertAll(
+                () -> Assertions.assertEquals(elementId, actual.getElementId()),
+                () -> Assertions.assertEquals(TimelineElementCategoryInt.NORMALIZE_ADDRESS_FAILURE, actual.getCategory()),
+                () -> Assertions.assertNotNull(actual.getDetails()),
+                () -> Assertions.assertEquals(physicalAddressInt, details.getPhysicalAddress()),
+                () -> Assertions.assertEquals(AnalogAddressSourceInt.GENERAL, details.getAnalogAddressSource()),
+                () -> Assertions.assertEquals(0, details.getRecIndex()),
+                () -> Assertions.assertEquals(error, details.getErrorDetails())
+        );
+    }
+
+    @Test
+    void buildAnalogDeliveryAddress() {
+        NotificationInt notification = buildNotification();
+        PhysicalAddressInt physicalAddressInt = buildPhysicalAddressInt();
+        String elementId = "ANALOG_DELIVERY_ADDRESS.IUN_Example_IUN_1234_Test.RECINDEX_0";
+        String registry = "ANPR";
+        TimelineElementInternal actual = timelineUtils.buildAnalogDeliveryAddress(notification, 0, physicalAddressInt, AnalogAddressSourceInt.GENERAL, registry);
+        AnalogDeliveryAddressDetailsInt details = (AnalogDeliveryAddressDetailsInt) actual.getDetails();
+        Assertions.assertAll(
+                () -> Assertions.assertEquals(elementId, actual.getElementId()),
+                () -> Assertions.assertEquals(TimelineElementCategoryInt.ANALOG_DELIVERY_ADDRESS, actual.getCategory()),
+                () -> Assertions.assertNotNull(actual.getDetails()),
+                () -> Assertions.assertEquals(physicalAddressInt, details.getPhysicalAddress()),
+                () -> Assertions.assertEquals(AnalogAddressSourceInt.GENERAL, details.getAnalogAddressSource()),
+                () -> Assertions.assertEquals(0, details.getRecIndex()),
+                () -> Assertions.assertEquals(registry, details.getRegistry())
         );
     }
 }

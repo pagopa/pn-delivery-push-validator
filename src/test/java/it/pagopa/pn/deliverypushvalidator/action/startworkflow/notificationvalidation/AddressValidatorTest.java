@@ -50,7 +50,7 @@ class AddressValidatorTest {
                 .thenReturn(Mono.just(new AcceptedResponse().correlationId("corrId")));
 
         final TimelineElementInternal timelineElement = TimelineElementInternal.builder().build();
-        Mockito.when(timelineUtils.buildValidateAndNormalizeAddressTimelineElement(Mockito.eq(notification), Mockito.anyString()))
+        Mockito.when(timelineUtils.buildValidateAndNormalizeAddressTimelineElement(Mockito.eq(notification), Mockito.anyString(), Mockito.isNull()))
                 .thenReturn(timelineElement);
         
         //WHEN
