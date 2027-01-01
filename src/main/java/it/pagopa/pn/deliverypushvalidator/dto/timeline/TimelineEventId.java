@@ -58,6 +58,7 @@ public enum TimelineEventId {
             return new TimelineEventIdBuilder()
                     .withCategory(this.getValue())
                     .withIun(eventId.getIun())
+                    .withAnalogAddressSource(eventId.getAnalogAddressSource())
                     .build();
         }
     },

@@ -82,10 +82,13 @@ public class TimelineUtils {
         return buildTimeline(notification, TimelineElementCategoryInt.VALIDATED_F24, correlationId, detail);
     }
 
-    public TimelineElementInternal buildValidateAndNormalizeAddressTimelineElement(NotificationInt notification, String elementId) {
+    public TimelineElementInternal buildValidateAndNormalizeAddressTimelineElement(NotificationInt notification, String elementId, AnalogAddressSourceInt addressSource) {
         log.debug("buildValidateAddressTimelineElement - iun={}", notification.getIun());
 
-        ValidateNormalizeAddressDetailsInt details = ValidateNormalizeAddressDetailsInt.builder().build();
+        ValidateNormalizeAddressDetailsInt details = ValidateNormalizeAddressDetailsInt.builder()
+                .analogAddressSource(addressSource)
+                .build();
+
         return buildTimeline(notification, TimelineElementCategoryInt.VALIDATE_NORMALIZE_ADDRESSES_REQUEST, elementId, details);
     }
 

@@ -288,4 +288,19 @@ class TimelineUtilsTest {
                 () -> Assertions.assertEquals(CommunicationType.INFORMAL, actual.getCommunicationType())
         );
     }
+
+    @Test
+    void buildValidateAndNormalizeAddressTimelineElement() {
+        NotificationInt notification = buildNotification();
+        String elementId = "VALIDATE_AND_NORMALIZE_ADDRESS.IUN_Example_IUN_1234_Test";
+        TimelineElementInternal actual = timelineUtils.buildValidateAndNormalizeAddressTimelineElement(notification, elementId, AnalogAddressSourceInt.SPECIAL);
+
+        Assertions.assertAll(
+                () -> Assertions.assertEquals(elementId, actual.getElementId()),
+                () -> Assertions.assertEquals(TimelineElementCategoryInt.VALIDATE_NORMALIZE_ADDRESSES_REQUEST, actual.getCategory()),
+                () -> Assertions.assertNotNull(actual.getDetails()),
+                () -> Assertions.assertInstanceOf(ValidateNormalizeAddressDetailsInt.class, actual.getDetails()),
+                () -> Assertions.assertEquals(AnalogAddressSourceInt.SPECIAL, ((ValidateNormalizeAddressDetailsInt) actual.getDetails()).getAnalogAddressSource())
+        );
+    }
 }
