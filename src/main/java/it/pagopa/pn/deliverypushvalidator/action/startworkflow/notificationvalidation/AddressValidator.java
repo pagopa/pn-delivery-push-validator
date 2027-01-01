@@ -36,7 +36,7 @@ public class AddressValidator {
                        Mono.fromCallable(() -> {
                            log.debug("Get normalize address sync response - iun={}" , notification.getIun());
                            timelineService.addTimelineElement(
-                                   timelineUtils.buildValidateAndNormalizeAddressTimelineElement(notification, correlationId),
+                                   timelineUtils.buildValidateAndNormalizeAddressTimelineElement(notification, correlationId, null),
                                    notification
                            );
                            return null;

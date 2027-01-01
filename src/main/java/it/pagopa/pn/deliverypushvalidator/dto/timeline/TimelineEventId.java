@@ -58,6 +58,7 @@ public enum TimelineEventId {
             return new TimelineEventIdBuilder()
                     .withCategory(this.getValue())
                     .withIun(eventId.getIun())
+                    .withAnalogAddressSource(eventId.getAnalogAddressSource())
                     .build();
         }
     },
@@ -132,6 +133,18 @@ public enum TimelineEventId {
                     .withCategory(this.getValue())
                     .withCorrelationId(eventId.getRelatedTimelineId())
                     .withRecIndex(eventId.getRecIndex())
+                    .build();
+        }
+    },
+
+    NORMALIZE_ADDRESS_FAILURE("NORMALIZE_ADDRESS_FAILURE") {
+        @Override
+        public String buildEventId(EventId eventId) {
+            return new TimelineEventIdBuilder()
+                    .withCategory(this.getValue())
+                    .withIun(eventId.getIun())
+                    .withRecIndex(eventId.getRecIndex())
+                    .withAnalogAddressSource(eventId.getAnalogAddressSource())
                     .build();
         }
     };

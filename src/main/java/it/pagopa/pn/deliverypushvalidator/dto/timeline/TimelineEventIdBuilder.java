@@ -1,6 +1,7 @@
 package it.pagopa.pn.deliverypushvalidator.dto.timeline;
 
 
+import it.pagopa.pn.deliverypushvalidator.dto.timeline.details.AnalogAddressSourceInt;
 import it.pagopa.pn.deliverypushvalidator.dto.timeline.details.DeliveryModeInt;
 import jakarta.validation.constraints.NotNull;
 
@@ -72,6 +73,12 @@ public class TimelineEventIdBuilder {
     public TimelineEventIdBuilder withCorrelationId(@Nullable String correlationId) {
         if(correlationId != null)
             this.correlationId = DELIMITER.concat("CORRELATIONID_").concat(correlationId);
+        return this;
+    }
+
+    public TimelineEventIdBuilder withAnalogAddressSource(@Nullable AnalogAddressSourceInt source) {
+        if(source != null)
+            this.source = DELIMITER.concat("SOURCE_").concat(source.getValue());
         return this;
     }
 

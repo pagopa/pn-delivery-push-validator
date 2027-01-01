@@ -1,5 +1,6 @@
 package it.pagopa.pn.deliverypushvalidator.dto.timeline;
 
+import it.pagopa.pn.deliverypushvalidator.dto.timeline.details.AnalogAddressSourceInt;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -31,18 +32,21 @@ class TimelineEventIdBuilderTest {
 
     @Test
     void buildVALIDATE_NORMALIZE_ADDRESSTest() {
-        String timeLineEventIdExpected = "VALIDATE_NORMALIZE_ADDRESSES_REQUEST.IUN_KWKU-JHXN-HJXM-202304-U-1";
+        String timeLineEventIdExpected = "VALIDATE_NORMALIZE_ADDRESSES_REQUEST.IUN_KWKU-JHXN-HJXM-202304-U-1.SOURCE_GENERAL";
         String timeLineEventIdActual = new TimelineEventIdBuilder()
                 .withCategory(TimelineEventId.VALIDATE_NORMALIZE_ADDRESSES_REQUEST.getValue())
                 .withIun(IUN)
+                .withAnalogAddressSource(AnalogAddressSourceInt.GENERAL)
                 .build();
 
         assertThat(timeLineEventIdActual).isEqualTo(timeLineEventIdExpected);
 
-        String timeLineEventIdActualFromBuildEvent = TimelineEventId.VALIDATE_NORMALIZE_ADDRESSES_REQUEST.buildEventId(EventId
-                .builder()
+        String timeLineEventIdActualFromBuildEvent = TimelineEventId.VALIDATE_NORMALIZE_ADDRESSES_REQUEST.buildEventId(
+                EventId.builder()
                 .iun(IUN)
-                .build());
+                .analogAddressSource(AnalogAddressSourceInt.GENERAL)
+                .build()
+        );
 
         assertThat(timeLineEventIdActualFromBuildEvent).isEqualTo(timeLineEventIdExpected);
     }
@@ -107,4 +111,28 @@ class TimelineEventIdBuilderTest {
         assertThat(timeLineEventIdActualFromBuildEvent).isEqualTo(timeLineEventIdExpected);
 
     }
+
+    @Test
+    void buildNORMALIZE_ADDRESS_FAILURETest() {
+        String timeLineEventIdExpected = "NORMALIZE_ADDRESS_FAILURE.IUN_KWKU-JHXN-HJXM-202304-U-1.RECINDEX_0.SOURCE_GENERAL";
+        String timeLineEventIdActual = new TimelineEventIdBuilder()
+                .withCategory(TimelineEventId.NORMALIZE_ADDRESS_FAILURE.getValue())
+                .withIun(IUN)
+                .withRecIndex(0)
+                .withAnalogAddressSource(AnalogAddressSourceInt.GENERAL)
+                .build();
+
+        assertThat(timeLineEventIdActual).isEqualTo(timeLineEventIdExpected);
+
+        String timeLineEventIdActualFromBuildEvent = TimelineEventId.NORMALIZE_ADDRESS_FAILURE.buildEventId(EventId
+                .builder()
+                .iun(IUN)
+                .recIndex(0)
+                .analogAddressSource(AnalogAddressSourceInt.GENERAL)
+                .build());
+
+
+        assertThat(timeLineEventIdActualFromBuildEvent).isEqualTo(timeLineEventIdExpected);
+    }
+
 }
