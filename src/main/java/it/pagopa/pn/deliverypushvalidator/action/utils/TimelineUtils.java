@@ -271,6 +271,32 @@ public class TimelineUtils {
         return buildTimeline(notification, TimelineElementCategoryInt.NORMALIZE_ADDRESS_FAILURE, eventId, details);
     }
 
+    public TimelineElementInternal buildAnalogDeliveryAddress(
+            NotificationInt notification,
+            int recIndex,
+            PhysicalAddressInt physicalAddress,
+            AnalogAddressSourceInt analogAddressSource,
+            String registry
+    ) {
+        String eventId = TimelineEventId.ANALOG_DELIVERY_ADDRESS.buildEventId(
+                EventId.builder()
+                        .iun(notification.getIun())
+                        .recIndex(recIndex)
+                        .build()
+        );
+
+        log.debug("buildAnalogDeliveryAddress - iun={} recIndex={}", notification.getIun(), recIndex);
+
+        AnalogDeliveryAddressDetailsInt details = AnalogDeliveryAddressDetailsInt.builder()
+                .recIndex(recIndex)
+                .physicalAddress(physicalAddress)
+                .analogAddressSource(analogAddressSource)
+                .registry(registry)
+                .build();
+
+        return buildTimeline(notification, TimelineElementCategoryInt.ANALOG_DELIVERY_ADDRESS, eventId, details);
+    }
+
     public List<LegalFactsIdInt> singleLegalFactId(String legalFactKey, LegalFactCategoryInt type) {
         return Collections.singletonList(LegalFactsIdInt.builder()
                 .key(legalFactKey)

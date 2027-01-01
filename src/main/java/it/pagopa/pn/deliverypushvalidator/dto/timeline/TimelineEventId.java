@@ -147,6 +147,17 @@ public enum TimelineEventId {
                     .withAnalogAddressSource(eventId.getAnalogAddressSource())
                     .build();
         }
+    },
+
+    ANALOG_DELIVERY_ADDRESS("ANALOG_DELIVERY_ADDRESS") {
+        @Override
+        public String buildEventId(EventId eventId) {
+            return new TimelineEventIdBuilder()
+                    .withCategory(this.getValue())
+                    .withIun(eventId.getIun())
+                    .withRecIndex(eventId.getRecIndex())
+                    .build();
+        }
     };
 
     public String buildEventId(EventId eventId) {

@@ -329,4 +329,23 @@ class TimelineUtilsTest {
                 () -> Assertions.assertEquals(error, details.getErrorDetails())
         );
     }
+
+    @Test
+    void buildAnalogDeliveryAddress() {
+        NotificationInt notification = buildNotification();
+        PhysicalAddressInt physicalAddressInt = buildPhysicalAddressInt();
+        String elementId = "ANALOG_DELIVERY_ADDRESS.IUN_Example_IUN_1234_Test.RECINDEX_0";
+        String registry = "ANPR";
+        TimelineElementInternal actual = timelineUtils.buildAnalogDeliveryAddress(notification, 0, physicalAddressInt, AnalogAddressSourceInt.GENERAL, registry);
+        AnalogDeliveryAddressDetailsInt details = (AnalogDeliveryAddressDetailsInt) actual.getDetails();
+        Assertions.assertAll(
+                () -> Assertions.assertEquals(elementId, actual.getElementId()),
+                () -> Assertions.assertEquals(TimelineElementCategoryInt.ANALOG_DELIVERY_ADDRESS, actual.getCategory()),
+                () -> Assertions.assertNotNull(actual.getDetails()),
+                () -> Assertions.assertEquals(physicalAddressInt, details.getPhysicalAddress()),
+                () -> Assertions.assertEquals(AnalogAddressSourceInt.GENERAL, details.getAnalogAddressSource()),
+                () -> Assertions.assertEquals(0, details.getRecIndex()),
+                () -> Assertions.assertEquals(registry, details.getRegistry())
+        );
+    }
 }

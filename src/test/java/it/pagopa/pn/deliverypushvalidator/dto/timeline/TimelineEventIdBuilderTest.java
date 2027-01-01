@@ -135,4 +135,24 @@ class TimelineEventIdBuilderTest {
         assertThat(timeLineEventIdActualFromBuildEvent).isEqualTo(timeLineEventIdExpected);
     }
 
+    @Test
+    void buildANALOG_DELIVERY_ADDRESSTest() {
+        String timeLineEventIdExpected = "ANALOG_DELIVERY_ADDRESS.IUN_KWKU-JHXN-HJXM-202304-U-1.RECINDEX_0";
+        String timeLineEventIdActual = new TimelineEventIdBuilder()
+                .withCategory(TimelineEventId.ANALOG_DELIVERY_ADDRESS.getValue())
+                .withIun(IUN)
+                .withRecIndex(0)
+                .build();
+
+        assertThat(timeLineEventIdActual).isEqualTo(timeLineEventIdExpected);
+
+        String timeLineEventIdActualFromBuildEvent = TimelineEventId.ANALOG_DELIVERY_ADDRESS.buildEventId(EventId
+                .builder()
+                .iun(IUN)
+                .recIndex(0)
+                .build());
+
+        assertThat(timeLineEventIdActualFromBuildEvent).isEqualTo(timeLineEventIdExpected);
+    }
+
 }
