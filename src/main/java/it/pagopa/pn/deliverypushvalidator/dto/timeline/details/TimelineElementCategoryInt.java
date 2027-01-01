@@ -1,7 +1,6 @@
 package it.pagopa.pn.deliverypushvalidator.dto.timeline.details;
 
 
-import it.pagopa.pn.deliverypushvalidator.dto.timeline.NormalizeAddressFailureDetailsInt;
 import lombok.Getter;
 
 @Getter
