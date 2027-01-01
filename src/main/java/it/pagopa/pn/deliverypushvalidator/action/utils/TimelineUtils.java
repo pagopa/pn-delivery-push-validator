@@ -259,7 +259,7 @@ public class TimelineUtils {
                         .build()
         );
 
-        log.debug("buildNormalizeAddressFailure - iun={}", notification.getIun());
+        log.debug("buildNormalizeAddressFailure - iun={} recIndex={} source={}", notification.getIun(), recIndex, analogAddressSource);
 
         NormalizeAddressFailureDetailsInt details = NormalizeAddressFailureDetailsInt.builder()
                 .recIndex(recIndex)
