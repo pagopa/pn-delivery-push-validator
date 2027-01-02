@@ -8,32 +8,33 @@ import it.pagopa.pn.deliverypushvalidator.dto.ext.delivery.notification.Communic
 import it.pagopa.pn.deliverypushvalidator.middleware.queue.producer.abstractions.actionspool.Action;
 import it.pagopa.pn.deliverypushvalidator.middleware.queue.producer.abstractions.actionspool.ActionDetails;
 import it.pagopa.pn.deliverypushvalidator.middleware.queue.producer.abstractions.actionspool.ActionType;
-import it.pagopa.pn.deliverypushvalidator.middleware.queue.producer.abstractions.actionspool.ActionsPool;
+import it.pagopa.pn.deliverypushvalidator.service.ActionService;
 import it.pagopa.pn.deliverypushvalidator.service.SchedulerService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+
 import java.time.Instant;
 
 @Service
 @AllArgsConstructor
 @Slf4j
 public class SchedulerServiceImpl implements SchedulerService {
-    private final ActionsPool actionsPool;
+    private final ActionService actionService;
     private final TimelineUtils timelineUtils;
 
     @Override
-    public void scheduleEvent(String iun, Instant dateToSchedule, ActionType actionType, CommunicationType communicationType) {
-        this.scheduleEvent(iun, null, dateToSchedule, actionType, null, null, communicationType);
+    public boolean scheduleEvent(String iun, Instant dateToSchedule, ActionType actionType, CommunicationType communicationType) {
+        return this.scheduleEvent(iun, null, dateToSchedule, actionType, null, null, communicationType);
     }
 
     @Override
-    public void scheduleEvent(String iun, Instant dateToSchedule, ActionType actionType, ActionDetails actionDetails, CommunicationType communicationType) {
-        this.scheduleEvent(iun, null, dateToSchedule, actionType, null, actionDetails, communicationType);
+    public boolean scheduleEvent(String iun, Instant dateToSchedule, ActionType actionType, ActionDetails actionDetails, CommunicationType communicationType) {
+        return this.scheduleEvent(iun, null, dateToSchedule, actionType, null, actionDetails, communicationType);
     }
 
     @Override
-    public void scheduleEvent(
+    public boolean scheduleEvent(
             String iun,
             Integer recIndex,
             Instant dateToSchedule,
@@ -60,10 +61,12 @@ public class SchedulerServiceImpl implements SchedulerService {
                     .build();
 
             log.debug("ScheduleEvent iun={} recIndex={} dateToSchedule={} actionType={} timelineEventId={} actionId={}", iun, recIndex, dateToSchedule, actionType, timelineEventId, action.getActionId());
-            actionsPool.addOnlyAction(action);
+            return actionService.addOnlyActionIfAbsent(action);
         } else {
             log.info("Notification is cancelled, the action {} will not be scheduled - iun={}", actionType, iun);
         }
+
+        return false;
     }
 
     private boolean checkIsDocumentForNotificationCancelled(ActionDetails actionDetails) {

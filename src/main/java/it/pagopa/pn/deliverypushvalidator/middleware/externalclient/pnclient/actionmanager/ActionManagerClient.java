@@ -5,9 +5,10 @@ import it.pagopa.pn.deliverypushvalidator.generated.openapi.msclient.actionmanag
 
 public interface ActionManagerClient {
     String CLIENT_NAME = PnLogger.EXTERNAL_SERVICES.PN_ACTION_MANAGER;
-    String UNSCHEDULE_ACTION_PROCESS_NAME = "UNSCHEDULE ACTION";
     String ADD_ONLY_ACTION_IF_ABSENT_PROCESS_NAME = "ADD ONLY ACTION IF ABSENT";
 
-    void unscheduleAction(String actionId);
-    void addOnlyActionIfAbsent(NewAction action);
+    /**
+     * Calls the action-manager API to add an action. If the action already existed, it returns true; otherwise, it returns false.
+     */
+    boolean addOnlyActionIfAbsent(NewAction action);
 }

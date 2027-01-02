@@ -11,7 +11,7 @@ import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
 import software.amazon.awssdk.services.sqs.SqsAsyncClient;
 
 @EnableAutoConfiguration(exclude= {SqsAutoConfiguration.class, ContextFunctionCatalogAutoConfiguration.class})
-public abstract class MockAWSObjectsTest extends MockActionPoolTest {
+public abstract class MockAWSObjectsTest {
 
     @MockitoBean
     private SqsAsyncClient sqsAsyncClient;
