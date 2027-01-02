@@ -82,10 +82,13 @@ public class TimelineUtils {
         return buildTimeline(notification, TimelineElementCategoryInt.VALIDATED_F24, correlationId, detail);
     }
 
-    public TimelineElementInternal buildValidateAndNormalizeAddressTimelineElement(NotificationInt notification, String elementId) {
+    public TimelineElementInternal buildValidateAndNormalizeAddressTimelineElement(NotificationInt notification, String elementId, AnalogAddressSourceInt addressSource) {
         log.debug("buildValidateAddressTimelineElement - iun={}", notification.getIun());
 
-        ValidateNormalizeAddressDetailsInt details = ValidateNormalizeAddressDetailsInt.builder().build();
+        ValidateNormalizeAddressDetailsInt details = ValidateNormalizeAddressDetailsInt.builder()
+                .analogAddressSource(addressSource)
+                .build();
+
         return buildTimeline(notification, TimelineElementCategoryInt.VALIDATE_NORMALIZE_ADDRESSES_REQUEST, elementId, details);
     }
 
@@ -235,9 +238,63 @@ public class TimelineUtils {
                 .registry(response.getRegistry())
                 .physicalAddress(response.getPhysicalAddress())
                 .requestTimelineId(response.getCorrelationId())
+                .errorDetails(response.getError())
                 .build();
 
         return buildTimeline(notification, TimelineElementCategoryInt.PUBLIC_REGISTRY_VALIDATION_RESPONSE, eventId, details);
+    }
+
+    public TimelineElementInternal buildNormalizeAddressFailure(
+            NotificationInt notification,
+            int recIndex,
+            PhysicalAddressInt physicalAddress,
+            AnalogAddressSourceInt analogAddressSource,
+            String errorDetails
+    ) {
+        String eventId = TimelineEventId.NORMALIZE_ADDRESS_FAILURE.buildEventId(
+                EventId.builder()
+                        .iun(notification.getIun())
+                        .recIndex(recIndex)
+                        .analogAddressSource(analogAddressSource)
+                        .build()
+        );
+
+        log.debug("buildNormalizeAddressFailure - iun={} recIndex={} source={}", notification.getIun(), recIndex, analogAddressSource);
+
+        NormalizeAddressFailureDetailsInt details = NormalizeAddressFailureDetailsInt.builder()
+                .recIndex(recIndex)
+                .physicalAddress(physicalAddress)
+                .analogAddressSource(analogAddressSource)
+                .errorDetails(errorDetails)
+                .build();
+
+        return buildTimeline(notification, TimelineElementCategoryInt.NORMALIZE_ADDRESS_FAILURE, eventId, details);
+    }
+
+    public TimelineElementInternal buildAnalogDeliveryAddress(
+            NotificationInt notification,
+            int recIndex,
+            PhysicalAddressInt physicalAddress,
+            AnalogAddressSourceInt analogAddressSource,
+            String registry
+    ) {
+        String eventId = TimelineEventId.ANALOG_DELIVERY_ADDRESS.buildEventId(
+                EventId.builder()
+                        .iun(notification.getIun())
+                        .recIndex(recIndex)
+                        .build()
+        );
+
+        log.debug("buildAnalogDeliveryAddress - iun={} recIndex={}", notification.getIun(), recIndex);
+
+        AnalogDeliveryAddressDetailsInt details = AnalogDeliveryAddressDetailsInt.builder()
+                .recIndex(recIndex)
+                .physicalAddress(physicalAddress)
+                .analogAddressSource(analogAddressSource)
+                .registry(registry)
+                .build();
+
+        return buildTimeline(notification, TimelineElementCategoryInt.ANALOG_DELIVERY_ADDRESS, eventId, details);
     }
 
     public List<LegalFactsIdInt> singleLegalFactId(String legalFactKey, LegalFactCategoryInt type) {

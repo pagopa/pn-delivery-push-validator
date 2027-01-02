@@ -1,7 +1,6 @@
 package it.pagopa.pn.deliverypushvalidator.middleware.externalclient.pnclient.actionmanager;
 
 import it.pagopa.pn.commons.exceptions.PnHttpResponseException;
-import it.pagopa.pn.commons.pnclients.CommonBaseClient;
 
 import it.pagopa.pn.deliverypushvalidator.generated.openapi.msclient.actionmanager.api.ActionApi;
 import it.pagopa.pn.deliverypushvalidator.generated.openapi.msclient.actionmanager.model.NewAction;
@@ -12,44 +11,29 @@ import org.springframework.stereotype.Component;
 
 
 import static it.pagopa.pn.deliverypushvalidator.exception.PnDeliveryPushValidatorExceptionCodes.ERROR_CODE_DELIVERYPUSH_ACTION_CONFLICT;
-import static it.pagopa.pn.deliverypushvalidator.exception.PnDeliveryPushValidatorExceptionCodes.ERROR_CODE_DELIVERYPUSH_FUTURE_ACTION_NOTFOUND;
 
 
 @RequiredArgsConstructor
 @CustomLog
 @Component
-public class ActionManagerClientImpl extends CommonBaseClient implements ActionManagerClient {
+public class ActionManagerClientImpl implements ActionManagerClient {
     private final ActionApi actionManagerApi;
 
     @Override
-    public void unscheduleAction(String actionId) {
-        log.logInvokingAsyncExternalService(CLIENT_NAME, UNSCHEDULE_ACTION_PROCESS_NAME, actionId);
-        try {
-            actionManagerApi.unscheduleAction(actionId);
-        }
-        catch (PnHttpResponseException pnHttpResponseException) {
-            if (pnHttpResponseException.getStatusCode() == HttpStatus.NOT_FOUND.value()
-                    && pnHttpResponseException.getProblem().getErrors().get(0).getCode().equals(ERROR_CODE_DELIVERYPUSH_FUTURE_ACTION_NOTFOUND)) {
-                log.warn("Exception code ConditionalCheckFailed on update future action, letting flow continue actionId={}  ", actionId);
-            } else {
-                throw pnHttpResponseException;
-            }
-        }
-    }
-
-    @Override
-    public void addOnlyActionIfAbsent(NewAction action) {
+    public boolean addOnlyActionIfAbsent(NewAction action) {
         log.logInvokingAsyncExternalService(CLIENT_NAME, ADD_ONLY_ACTION_IF_ABSENT_PROCESS_NAME, action.getActionId());
         try {
             actionManagerApi.insertAction(action);
         } catch (PnHttpResponseException pnHttpResponseException) {
             if (pnHttpResponseException.getStatusCode() == HttpStatus.CONFLICT.value()
-                    && pnHttpResponseException.getProblem().getErrors().get(0).getCode().equals(ERROR_CODE_DELIVERYPUSH_ACTION_CONFLICT)) {
+                    && pnHttpResponseException.getProblem().getErrors().getFirst().getCode().equals(ERROR_CODE_DELIVERYPUSH_ACTION_CONFLICT)) {
                 log.warn("Exception code ConditionalCheckFailed is expected for retry, letting flow continue actionId={}", action.getActionId());
+                return true;
             }
             else {
                 throw pnHttpResponseException;
             }
         }
+        return false;
     }
 }

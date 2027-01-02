@@ -9,9 +9,9 @@ import it.pagopa.pn.deliverypushvalidator.middleware.queue.producer.abstractions
 import java.time.Instant;
 
 public interface SchedulerService {
-    void scheduleEvent(String iun, Instant dateToSchedule, ActionType actionType, CommunicationType communicationType);
+    boolean scheduleEvent(String iun, Instant dateToSchedule, ActionType actionType, CommunicationType communicationType);
 
-    void scheduleEvent(String iun, Integer recIndex, Instant dateToSchedule, ActionType actionType, String timelineEventId, ActionDetails actionDetails, CommunicationType communicationType);
+    boolean scheduleEvent(String iun, Integer recIndex, Instant dateToSchedule, ActionType actionType, String timelineEventId, ActionDetails actionDetails, CommunicationType communicationType);
 
-    void scheduleEvent(String iun, Instant dateToSchedule, ActionType actionType, ActionDetails actionDetails, CommunicationType communicationType);
+    boolean scheduleEvent(String iun, Instant dateToSchedule, ActionType actionType, ActionDetails actionDetails, CommunicationType communicationType);
 }

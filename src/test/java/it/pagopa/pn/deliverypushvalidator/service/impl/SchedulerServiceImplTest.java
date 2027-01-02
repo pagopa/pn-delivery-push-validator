@@ -7,7 +7,8 @@ import it.pagopa.pn.deliverypushvalidator.dto.ext.delivery.notification.Communic
 import it.pagopa.pn.deliverypushvalidator.middleware.queue.producer.abstractions.actionspool.Action;
 import it.pagopa.pn.deliverypushvalidator.middleware.queue.producer.abstractions.actionspool.ActionDetails;
 import it.pagopa.pn.deliverypushvalidator.middleware.queue.producer.abstractions.actionspool.ActionType;
-import it.pagopa.pn.deliverypushvalidator.middleware.queue.producer.abstractions.actionspool.ActionsPool;
+import it.pagopa.pn.deliverypushvalidator.service.ActionService;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -22,7 +23,7 @@ import static org.mockito.ArgumentMatchers.any;
 @ExtendWith(SpringExtension.class)
 class SchedulerServiceImplTest {
 
-    private ActionsPool actionsPool;
+    private ActionService actionService;
 
     @Mock
     private TimelineUtils timelineUtils;
@@ -32,9 +33,9 @@ class SchedulerServiceImplTest {
     
     @BeforeEach
     void setup() {
-        actionsPool = Mockito.mock(ActionsPool.class);
+        actionService = Mockito.mock(ActionService.class);
 
-        schedulerService = new SchedulerServiceImpl(actionsPool, timelineUtils);
+        schedulerService = new SchedulerServiceImpl(actionService, timelineUtils);
     }
 
     @Test
@@ -44,11 +45,13 @@ class SchedulerServiceImplTest {
         ActionType actionType = ActionType.POST_ACCEPTED_PROCESSING_COMPLETED;
         CommunicationType communicationType = CommunicationType.LEGAL;
 
+        Mockito.when(actionService.addOnlyActionIfAbsent(any(Action.class))).thenReturn(true);
+
         Mockito.when(timelineUtils.checkIsNotificationCancellationRequested(iun)).thenReturn(false);
 
-        schedulerService.scheduleEvent(iun, dateToSchedule, actionType, communicationType);
+        Assertions.assertTrue(schedulerService.scheduleEvent(iun, dateToSchedule, actionType, communicationType));
 
-        Mockito.verify(actionsPool).addOnlyAction(any(Action.class));
+        Mockito.verify(actionService).addOnlyActionIfAbsent(any(Action.class));
     }
 
     @Test
@@ -61,9 +64,11 @@ class SchedulerServiceImplTest {
 
         Mockito.when(timelineUtils.checkIsNotificationCancellationRequested(iun)).thenReturn(false);
 
-        schedulerService.scheduleEvent(iun, dateToSchedule, actionType, actionDetails, communicationType);
+        Mockito.when(actionService.addOnlyActionIfAbsent(any(Action.class))).thenReturn(true);
 
-        Mockito.verify(actionsPool).addOnlyAction(any(Action.class));
+        Assertions.assertTrue(schedulerService.scheduleEvent(iun, dateToSchedule, actionType, actionDetails, communicationType));
+
+        Mockito.verify(actionService).addOnlyActionIfAbsent(any(Action.class));
     }
 
     @Test
@@ -75,9 +80,9 @@ class SchedulerServiceImplTest {
 
         Mockito.when(timelineUtils.checkIsNotificationCancellationRequested(iun)).thenReturn(true);
 
-        schedulerService.scheduleEvent(iun, dateToSchedule, actionType, communicationType);
+        Assertions.assertFalse(schedulerService.scheduleEvent(iun, dateToSchedule, actionType, communicationType));
 
-        Mockito.verify(actionsPool, Mockito.never()).addOnlyAction(any(Action.class));
+        Mockito.verify(actionService, Mockito.never()).addOnlyActionIfAbsent(any(Action.class));
     }
 
     @Test
@@ -90,9 +95,11 @@ class SchedulerServiceImplTest {
 
         Mockito.when(timelineUtils.checkIsNotificationCancellationRequested(iun)).thenReturn(true);
 
-        schedulerService.scheduleEvent(iun, null, dateToSchedule, actionType, null, actionDetails, null);
+        Mockito.when(actionService.addOnlyActionIfAbsent(any(Action.class))).thenReturn(true);
 
-        Mockito.verify(actionsPool).addOnlyAction(any(Action.class));
+        Assertions.assertTrue(schedulerService.scheduleEvent(iun, null, dateToSchedule, actionType, null, actionDetails, null));
+
+        Mockito.verify(actionService).addOnlyActionIfAbsent(any(Action.class));
     }
 
     @Test
@@ -106,9 +113,11 @@ class SchedulerServiceImplTest {
 
         Mockito.when(timelineUtils.checkIsNotificationCancellationRequested(iun)).thenReturn(false);
 
-        schedulerService.scheduleEvent(iun, recIndex, dateToSchedule, actionType, timelineEventId, null, communicationType);
+        Mockito.when(actionService.addOnlyActionIfAbsent(any(Action.class))).thenReturn(true);
 
-        Mockito.verify(actionsPool).addOnlyAction(Mockito.argThat(action ->
+        Assertions.assertTrue(schedulerService.scheduleEvent(iun, recIndex, dateToSchedule, actionType, timelineEventId, null, communicationType));
+
+        Mockito.verify(actionService).addOnlyActionIfAbsent(Mockito.argThat(action ->
                 iun.equals(action.getIun()) &&
                         recIndex.equals(action.getRecipientIndex()) &&
                         dateToSchedule.equals(action.getNotBefore()) &&

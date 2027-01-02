@@ -18,7 +18,7 @@ public class SchedulerServiceMock implements SchedulerService {
   }
 
   @Override
-  public void scheduleEvent(String iun, Integer recIndex, Instant dateToSchedule,
+  public boolean scheduleEvent(String iun, Integer recIndex, Instant dateToSchedule,
       ActionType actionType, String timelineId, ActionDetails actionDetails, CommunicationType communicationType) {
 
     log.info("[TEST] Start scheduling with timelineid - iun={} id={} actionType={} timelineid={} datetoschedule={}", iun, recIndex, actionType, timelineId, dateToSchedule);
@@ -32,16 +32,17 @@ public class SchedulerServiceMock implements SchedulerService {
             .communicationType(communicationType)
             .build();
     actionPoolMock.addAction(action);
+    return false;
   }
 
   @Override
-  public void scheduleEvent(String iun, Instant dateToSchedule, ActionType actionType, ActionDetails actionDetails, CommunicationType communicationType) {
-    scheduleEvent(iun, null, dateToSchedule, actionType, null, actionDetails, communicationType);
+  public boolean scheduleEvent(String iun, Instant dateToSchedule, ActionType actionType, ActionDetails actionDetails, CommunicationType communicationType) {
+    return scheduleEvent(iun, null, dateToSchedule, actionType, null, actionDetails, communicationType);
   }
 
   @Override
-  public void scheduleEvent(String iun, Instant dateToSchedule, ActionType actionType, CommunicationType communicationType) {
-    scheduleEvent(iun, null, dateToSchedule, actionType, null, null, communicationType);
+  public boolean scheduleEvent(String iun, Instant dateToSchedule, ActionType actionType, CommunicationType communicationType) {
+    return scheduleEvent(iun, null, dateToSchedule, actionType, null, null, communicationType);
   }
 
 }
